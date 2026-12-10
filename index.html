@@ -15,7 +15,8 @@
 body{margin:0;background:var(--cream);color:var(--ink);font-family:"PT Sans",Arial,sans-serif;line-height:1.55}
 h1,h2,h3,.brand,nav a,.eyebrow,.button,.tag{font-family:"Oswald",Arial,sans-serif}
 header{background:var(--green);color:white;padding:12px max(22px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:14px;font-size:16px}
+.brand{font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:14px;font-size:15px}
+.brand-text{line-height:1.2}
 .brand span{color:var(--gold)}
 /* Стили для герба в шапке */
 .brand-logo{height:52px;width:auto;border-radius:6px;background:white;padding:2px;box-shadow:0 0 0 2px var(--gold)}
@@ -34,7 +35,7 @@ h1{font-size:clamp(34px,5.5vw,62px);line-height:1.02;max-width:760px;margin:14px
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{background:var(--paper);border:1px solid #e4dfd3;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .card-top{height:190px;background:linear-gradient(135deg,#d9d0bc,#eee8db);display:grid;place-items:center;overflow:hidden;color:var(--green2)}
-.card-top svg{width:72px;height:72px}
+.card-top svg{width:88px;height:88px}
 .card-top img{width:100%;height:100%;object-fit:cover;display:block}
 .hero{background-image:linear-gradient(90deg,rgba(36,56,47,.98),rgba(36,56,47,.82)),url('assets/sherkhebel.webp');background-size:cover;background-position:center}
 .detail-photo{width:100%;max-height:480px;object-fit:contain;background:#e7e2d6;border-radius:10px;margin-top:18px}
@@ -45,7 +46,7 @@ h1{font-size:clamp(34px,5.5vw,62px);line-height:1.02;max-width:760px;margin:14px
 .card a{margin-top:auto;color:var(--green2);font-weight:600;text-decoration:none;text-transform:uppercase;font-size:13px;letter-spacing:.06em}
 .how{margin-top:36px;padding:24px;background:#e7e2d6;border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .step b{display:block;font-size:17px;margin:6px 0;font-family:"Oswald";text-transform:uppercase;letter-spacing:.04em}
-.step svg{width:34px;height:34px;color:var(--green2);margin-bottom:2px}
+.step svg{width:40px;height:40px;color:var(--green2);margin-bottom:2px}
 .detail{background:var(--paper);border:1px solid #e4dfd3;border-radius:14px;padding:clamp(22px,4vw,42px)}
 .back{color:var(--green2);font-weight:600;text-decoration:none;text-transform:uppercase;font-size:13px;letter-spacing:.06em}
 .detail h1{color:var(--ink);margin:16px 0 8px;text-transform:none;font-size:clamp(30px,4.5vw,48px)}
@@ -74,7 +75,7 @@ footer .made b{color:var(--gold)}
   <div class="brand">
     <!-- Герб в шапке -->
     <img src="assets/logo.png" alt="Герб СШ № 207 г. Минска" class="brand-logo">
-    <span>МУЗЕЙ</span>&nbsp;ТРУДА
+    <div class="brand-text"><span>Музей</span> кабинета<br>трудового обучения</div>
   </div>
   <nav><a href="#/">Главная</a><a href="#/collection">Инструменты</a><a href="#/about">О музее</a></nav>
 </header>
@@ -87,13 +88,14 @@ footer .made b{color:var(--gold)}
 </footer>
 <script>
 const ICONS={
-  qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="5" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="16" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="5" y="16" width="3" height="3" fill="currentColor" stroke="none"/><rect x="14" y="14" width="3" height="3" fill="currentColor" stroke="none"/><rect x="18" y="14" width="3" height="3" fill="currentColor" stroke="none"/><rect x="14" y="18" width="3" height="3" fill="currentColor" stroke="none"/><rect x="18" y="18" width="3" height="3" fill="currentColor" stroke="none"/></svg>',
-  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M10 18h4"/></svg>',
-  tools:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-2 2-6-6z"/><path d="M12 6L4 14l2 2 8-8"/><circle cx="6" cy="18" r="3"/><path d="M8 16l2 2"/></svg>',
-  sherkhebel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="6" rx="1.5"/><path d="M8 9V6M16 9V6"/><path d="M9 15v3h6v-3"/></svg>',
-  molotok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5-3.5 3.5-5-5z"/><path d="M11.5 7.5L4 15l3 3 7.5-7.5"/></svg>',
-  pila:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l8-8 10 10-8 3z"/><path d="M9 12l1.5-1.5M12 15l1.5-1.5M15 18l1.5-1.5"/></svg>',
-  stameska:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l6-6"/><path d="M10 14l5.5-7.5 4 4L12 16z"/></svg>'
+  /* Иконки: Lucide (ISC), Tabler Icons (MIT), Iconaut (MIT), IconOven (MIT) */
+  qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
+  tools:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h4L20 8a1.5 1.5 0 0 0-4-4L3 17zM14.5 5.5l4 4"/><path d="M12 8L7 3L3 7l5 5M7 8L5.5 9.5M16 12l5 5l-4 4l-5-5m4 1l-1.5 1.5"/></svg>',
+  sherkhebel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.75" y="14" width="18.5" height="5.5" rx="1.5"/><circle cx="5.75" cy="12" r="2"/><path d="m16.25 14l-.75-4.5a2 2 0 0 1 2-2.25h.75A2.25 2.25 0 0 1 20.5 9.5V14m-10.25 2.5l2-7"/></svg>',
+  molotok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11.414 10l-7.383 7.418a2.09 2.09 0 0 0 0 2.967a2.11 2.11 0 0 0 2.976 0L14.414 13m3.707 2.293l2.586-2.586a1 1 0 0 0 0-1.414l-7.586-7.586a1 1 0 0 0-1.414 0L9.121 6.293a1 1 0 0 0 0 1.414l7.586 7.586a1 1 0 0 0 1.414 0"/></svg>',
+  pila:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.33 6.6L21.29 11.35L21.29 14.38L20.64 16.58L18.05 14.59L17.4 16.8L14.81 14.81L14.16 17.01L11.57 15.02L10.92 17.23L8.33 15.24Z"/><path d="M8.33 7.03L5.3 7.03A2.81 2.81 0 0 0 2.5 9.84L2.5 12.43A2.81 2.81 0 0 0 5.3 15.24L8.33 15.24"/></svg>',
+  stameska:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 14l1.5 1.5m2.847.075l2.08 2.079a1.96 1.96 0 0 1-2.773 2.772l-2.08-2.079a1.96 1.96 0 0 1 2.773-2.772M3 6l3-3l7.414 7.414A2 2 0 0 1 14 11.828V14h-2.172a2 2 0 0 1-1.414-.586z"/></svg>'
 };
 const tools=[{"slug":"sherkhebel","name":"Шерхебель","category":"Столярные инструменты","short":"Ручной столярный инструмент для грубого первоначального строгания древесины.","description":"Шерхебель — разновидность ручного рубанка, которую используют для первичной, более грубой обработки древесины. Им снимают сравнительно толстую стружку, чтобы быстро убрать неровности и подготовить поверхность к дальнейшему строганию. У шерхебеля обычно узкая колодка и нож с закруглённой режущей кромкой.","history":"Шерхебель относится к традиционным ручным столярным инструментам. До широкого распространения электрических станков и рубанков он помогал мастерам вручную подготавливать деревянные заготовки. После грубой обработки шерхебелем поверхность обычно выравнивали другими рубанками.","facts":["Шерхебель предназначен прежде всего для первоначальной грубой обработки дерева.","Его нож отличается закруглённой режущей кромкой.","После шерхебеля поверхность обычно дополнительно обрабатывают рубанком для более чистого строгания."],"safety":"Заготовку необходимо надёжно закрепить. Работать нужно аккуратно, направляя инструмент от себя, не касаясь режущей кромки. Перед работой проверяют исправность инструмента."},{"slug":"molotok","name":"Молоток","category":"Слесарные и столярные инструменты","short":"Инструмент для ударных работ и забивания крепежа.","description":"Молоток состоит из рукоятки и металлической головки. Им забивают гвозди, выполняют сборочные и другие работы. Форма головки зависит от назначения инструмента.","history":"Молоток — один из древнейших инструментов человека. Сначала для ударов использовали камни, позднее появились металлические головки и удобные рукоятки.","facts":["Головки молотков бывают разной формы и массы.","Столярный молоток часто используют при работе с гвоздями.","Рукоятки делают из дерева, металла и современных материалов."],"safety":"Перед работой проверяют, что головка надёжно закреплена. Нельзя использовать инструмент с повреждённой рукояткой."},{"slug":"pila","name":"Ручная пила","category":"Столярные инструменты","short":"Инструмент для распиливания древесины и других материалов.","description":"Ручная пила имеет полотно с зубьями и рукоятку. При движении полотна зубья постепенно разделяют материал по линии распила.","history":"Пилы с металлическими зубьями получили широкое распространение после развития металлургии. Их конструкция совершенствовалась, чтобы распил был точнее и удобнее.","facts":["Размер и форма зубьев зависят от материала и задачи.","Для разных видов работ существуют разные пилы.","Полотно пилы обычно делают из стали."],"safety":"Заготовку нужно надёжно закрепить. Работать следует спокойно, не направляя полотно на себя и окружающих."},{"slug":"stameska","name":"Стамеска","category":"Столярные инструменты","short":"Ручной инструмент для обработки и выборки древесины.","description":"Стамеска состоит из стального полотна с режущей кромкой и рукоятки. Ею обрабатывают деревянные детали, делают пазы и выбирают небольшие участки материала.","history":"Стамески применяются в столярном и плотницком деле много веков. Разные формы полотна позволяют выполнять разнообразные виды обработки.","facts":["Стамески различаются шириной и формой лезвия.","Инструмент используют для точной ручной обработки дерева.","Рукоятки могут быть деревянными или пластиковыми."],"safety":"Режущую кромку направляют от себя. Заготовку закрепляют, а инструмент хранят с защитой лезвия."}];
 const icons={sherkhebel:ICONS.sherkhebel,molotok:ICONS.molotok,pila:ICONS.pila,stameska:ICONS.stameska};
