@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24382f">
+<title>Музей кабинета трудового обучения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=PT+Sans:wght@400;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#24382f;--green2:#385344;--cream:#f3f0e8;--paper:#fffdf8;--gold:#d8bd83;--ink:#26332b;--muted:#69756c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"PT Sans",Arial,sans-serif;line-height:1.55;background-image:radial-gradient(#00000005 1px,transparent 1px);background-size:4px 4px}
+h1,h2,h3,.brand,nav a,.eyebrow,.button,.tag{font-family:"Oswald",Arial,sans-serif}
+header{background:var(--green);color:white;padding:18px max(22px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:600;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.brand span{color:var(--gold)}
+.brand svg{width:22px;height:22px;color:var(--gold)}
+nav a{color:#e8eee8;text-decoration:none;margin-left:20px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+main{max-width:1100px;margin:auto;padding:28px 22px 60px}
+.hero{background:var(--green);color:white;border-radius:26px;padding:clamp(28px,6vw,64px);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;bottom:-60px;width:320px;height:320px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.2'%3E%3Cpath d='M14 3l7 7-9 9-7-7z'/%3E%3Cpath d='M5 12l7 7'/%3E%3Cpath d='M3 21l3-3'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-12deg)}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(34px,5.5vw,60px);line-height:1.04;max-width:760px;margin:14px 0;font-weight:600;text-transform:uppercase}
+.hero p{max-width:650px;color:#dce5dc;font-size:17px}
+.button{display:inline-block;background:var(--gold);color:#24382f;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:600;margin-top:12px;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:38px 0 18px}
+.section-head h2{margin:0;font-size:30px;text-transform:uppercase;font-weight:600;letter-spacing:.02em}
+.muted{color:var(--muted)}
+.note{font-family:"Caveat",cursive;font-size:26px;color:var(--gold);margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid #e4dfd3;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 2px 0 #00000006}
+.card-top{height:190px;background:linear-gradient(135deg,#d9d0bc,#eee8db);display:grid;place-items:center;overflow:hidden;color:var(--green2)}
+.card-top svg{width:72px;height:72px}
+.card-top img{width:100%;height:100%;object-fit:cover;display:block}
+.hero{background-image:linear-gradient(90deg,rgba(36,56,47,.98),rgba(36,56,47,.82)),url('assets/sherkhebel.webp');background-size:cover;background-position:center}
+.detail-photo{width:100%;max-height:480px;object-fit:contain;background:#e7e2d6;border-radius:16px;margin-top:18px}
+.card-body{padding:18px;display:flex;flex-direction:column;flex:1}
+.tag{font-size:11px;color:var(--green2);font-weight:600;text-transform:uppercase;letter-spacing:.12em}
+.card h3{margin:7px 0;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.card p{font-size:14px;color:var(--muted);margin:0 0 14px}
+.card a{margin-top:auto;color:var(--green2);font-weight:600;text-decoration:none;text-transform:uppercase;font-size:13px;letter-spacing:.06em}
+.how{margin-top:36px;padding:24px;background:#e7e2d6;border-radius:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step b{display:block;font-size:17px;margin:6px 0;font-family:"Oswald";text-transform:uppercase;letter-spacing:.04em}
+.step svg{width:30px;height:30px;color:var(--green2)}
+.step .cap{font-family:"Caveat",cursive;font-size:20px;color:var(--green2);margin-top:4px}
+.detail{background:var(--paper);border:1px solid #e4dfd3;border-radius:22px;padding:clamp(22px,4vw,42px)}
+.back{color:var(--green2);font-weight:600;text-decoration:none;text-transform:uppercase;font-size:13px;letter-spacing:.06em}
+.detail h1{color:var(--ink);margin:16px 0 8px;text-transform:none;font-size:clamp(30px,4.5vw,48px)}
+.detail .lead{font-size:18px;color:var(--muted);max-width:760px}
+.detail-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:28px;margin-top:24px}
+.detail h2{font-size:20px;margin:24px 0 8px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.facts{padding-left:20px}
+.qrbox{background:#f0ede5;border-radius:18px;padding:18px;text-align:center;align-self:start}
+.qrbox img{width:180px;max-width:100%;background:white;padding:8px;border-radius:10px}
+.qrbox small{display:block;color:var(--muted);overflow-wrap:anywhere;margin-top:8px}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.grid{grid-template-columns:1fr}.card-top{height:110px}.section-head{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l7 7-9 9-7-7z"/><path d="M5 12l7 7"/><path d="M3 21l3-3"/></svg>
+    <span>МУЗЕЙ</span> ТРУДА
+  </div>
+  <nav><a href="#/">Главная</a><a href="#/about">О музее</a></nav>
+</header>
+<main id="app"></main>
+<footer>Виртуальный музей кабинета трудового обучения · Учебный демонстрационный проект</footer>
+<script>
+const ICONS={
+  sherkhebel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M7 9V6M17 9V6"/><path d="M9 15v3h6v-3"/></svg>',
+  molotok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l7 7-4 4-7-7z"/><path d="M10 7L3 14l3 3 7-7"/></svg>',
+  pila:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l7-7 11 11-7 3z"/><path d="M8 13l2-2M11 16l2-2M14 19l2-2"/></svg>',
+  stameska:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l6-6"/><path d="M10 14l6-8 4 4-8 6z"/></svg>',
+  qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/></svg>'
+};
+const tools=[{"slug":"sherkhebel","name":"Шерхебель","category":"Столярные инструменты","short":"Ручной столярный инструмент для грубого первоначального строгания древесины.","description":"Шерхебель — разновидность ручного рубанка, которую используют для первичной, более грубой обработки древесины. Им снимают сравнительно толстую стружку, чтобы быстро убрать неровности и подготовить поверхность к дальнейшему строганию. У шерхебеля обычно узкая колодка и нож с закруглённой режущей кромкой.","history":"Шерхебель относится к традиционным ручным столярным инструментам. До широкого распространения электрических станков и рубанков он помогал мастерам вручную подготавливать деревянные заготовки. После грубой обработки шерхебелем поверхность обычно выравнивали другими рубанками.","facts":["Шерхебель предназначен прежде всего для первоначальной грубой обработки дерева.","Его нож отличается закруглённой режущей кромкой.","После шерхебеля поверхность обычно дополнительно обрабатывают рубанком для более чистого строгания."],"safety":"Заготовку необходимо надёжно закрепить. Работать нужно аккуратно, направляя инструмент от себя, не касаясь режущей кромки. Перед работой проверяют исправность инструмента."},{"slug":"molotok","name":"Молоток","category":"Слесарные и столярные инструменты","short":"Инструмент для ударных работ и забивания крепежа.","description":"Молоток состоит из рукоятки и металлической головки. Им забивают гвозди, выполняют сборочные и другие работы. Форма головки зависит от назначения инструмента.","history":"Молоток — один из древнейших инструментов человека. Сначала для ударов использовали камни, позднее появились металлические головки и удобные рукоятки.","facts":["Головки молотков бывают разной формы и массы.","Столярный молоток часто используют при работе с гвоздями.","Рукоятки делают из дерева, металла и современных материалов."],"safety":"Перед работой проверяют, что головка надёжно закреплена. Нельзя использовать инструмент с повреждённой рукояткой."},{"slug":"pila","name":"Ручная пила","category":"Столярные инструменты","short":"Инструмент для распиливания древесины и других материалов.","description":"Ручная пила имеет полотно с зубьями и рукоятку. При движении полотна зубья постепенно разделяют материал по линии распила.","history":"Пилы с металлическими зубьями получили широкое распространение после развития металлургии. Их конструкция совершенствовалась, чтобы распил был точнее и удобнее.","facts":["Размер и форма зубьев зависят от материала и задачи.","Для разных видов работ существуют разные пилы.","Полотно пилы обычно делают из стали."],"safety":"Заготовку нужно надёжно закрепить. Работать следует спокойно, не направляя полотно на себя и окружающих."},{"slug":"stameska","name":"Стамеска","category":"Столярные инструменты","short":"Ручной инструмент для обработки и выборки древесины.","description":"Стамеска состоит из стального полотна с режущей кромкой и рукоятки. Ею обрабатывают деревянные детали, делают пазы и выбирают небольшие участки материала.","history":"Стамески применяются в столярном и плотницком деле много веков. Разные формы полотна позволяют выполнять разнообразные виды обработки.","facts":["Стамески различаются шириной и формой лезвия.","Инструмент используют для точной ручной обработки дерева.","Рукоятки могут быть деревянными или пластиковыми."],"safety":"Режущую кромку направляют от себя. Заготовку закрепляют, а инструмент хранят с защитой лезвия."}];
+const icons={sherkhebel:ICONS.sherkhebel,molotok:ICONS.molotok,pila:ICONS.pila,stameska:ICONS.stameska};
+const app=document.getElementById('app');
+function home(){app.innerHTML=`
+<section class="hero"><div class="eyebrow">Школьный виртуальный музей</div><h1>Музей кабинета трудового обучения</h1><p>История инструментов, мастерства и труда. Изучайте экспонаты нашего кабинета, узнавайте, для чего они нужны и как менялись со временем.</p><a class="button" href="#/collection">Перейти к экспозиции →</a><div class="note">Экспонат за экспонатом — история труда</div></section>
+<div class="section-head"><div><div class="eyebrow">Наша коллекция</div><h2>Экспонаты музея</h2></div><div class="muted">Выберите инструмент, чтобы открыть его страницу</div></div>
+<section class="grid">${tools.map(t=>`<article class="card"><div class="card-top">${t.slug==='sherkhebel'?'<img src="assets/sherkhebel.webp" alt="Старинный деревянный рубанок">':(icons[t.slug]||ICONS.sherkhebel)}</div><div class="card-body"><div class="tag">${t.category}</div><h3>${t.name}</h3><p>${t.short}</p><a href="#/tools/${t.slug}">Изучить экспонат →</a></div></article>`).join('')}</section>
+<section class="how"><div class="step">${ICONS.qr}<b>1. Найдите QR-код</b><div class="muted">Код размещён рядом с настоящим инструментом.</div><div class="cap">рядом с инструментом</div></div><div class="step">${ICONS.phone}<b>2. Наведите камеру</b><div class="muted">Телефон откроет отдельную страницу этого сайта.</div><div class="cap">просто и быстро</div></div><div class="step">${ICONS.book}<b>3. Познакомьтесь с экспонатом</b><div class="muted">Читайте описание, историю и интересные факты.</div><div class="cap">узнайте больше</div></div></section>`}
+function detail(slug){const t=tools.find(x=>x.slug===slug);if(!t){home();return}app.innerHTML=`
+<article class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">${t.category}</div><h1>${t.name}</h1><p class="lead">${t.short}</p>${t.slug==='sherkhebel'?'<img class="detail-photo" src="assets/sherkhebel.webp" alt="Фотография шерхебеля из школьного кабинета">':''}<div class="detail-grid"><div><h2>Описание инструмента</h2><p>${t.description}</p><h2>История</h2><p>${t.history}</p><h2>Интересные факты</h2><ul class="facts">${t.facts.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Правила безопасности</h2><p>${t.safety}</p></div><aside class="qrbox"><b>QR-код этого экспоната</b><p class="muted">После размещения сайта в интернете этот код можно распечатать и повесить рядом с инструментом.</p><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><small>Адрес страницы: #/tools/${t.slug}</small></aside></div></article>`}
+function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p></section>`}else home()}
+window.addEventListener('hashchange',render);render();
+</script></body></html>
