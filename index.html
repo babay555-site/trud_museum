@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#24382f">
 <title>Музей кабинета трудового обучения</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324382f'/%3E%3Cg fill='none' stroke='%23d8bd83' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 22l12-12'/%3E%3Cpath d='M19 7l6 6-3 3-6-6z'/%3E%3Cpath d='M7 19l6 6'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=PT+Sans:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -13,10 +14,12 @@
 body{margin:0;background:var(--cream);color:var(--ink);font-family:"PT Sans",Arial,sans-serif;line-height:1.55}
 h1,h2,h3,.brand,nav a,.eyebrow,.button,.tag{font-family:"Oswald",Arial,sans-serif}
 header{background:var(--green);color:white;padding:18px max(22px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.brand{font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;font-size:16px}
 .brand span{color:var(--gold)}
-.brand svg{width:22px;height:22px;color:var(--gold)}
+.brand .logo{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1.5px solid var(--gold);border-radius:50%}
+.brand .logo svg{width:20px;height:20px;color:var(--gold)}
 nav a{color:#e8eee8;text-decoration:none;margin-left:20px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+nav a:hover{color:var(--gold)}
 main{max-width:1100px;margin:auto;padding:28px 22px 60px}
 .hero{background:var(--green);color:white;border-radius:22px;padding:clamp(28px,6vw,64px);position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-40px;bottom:-60px;width:320px;height:320px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.2'%3E%3Cpath d='M14 3l7 7-9 9-7-7z'/%3E%3Cpath d='M5 12l7 7'/%3E%3Cpath d='M3 21l3-3'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-12deg)}
@@ -52,28 +55,35 @@ h1{font-size:clamp(34px,5.5vw,62px);line-height:1.02;max-width:760px;margin:14px
 .qrbox{background:#f0ede5;border-radius:10px;padding:18px;text-align:center;align-self:start}
 .qrbox img{width:180px;max-width:100%;background:white;padding:8px;border-radius:6px}
 .qrbox small{display:block;color:var(--muted);overflow-wrap:anywhere;margin-top:8px}
+.qr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
+.qr-card{background:var(--paper);border:1px solid #e4dfd3;border-radius:12px;padding:18px 14px 16px;text-align:center;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .15s ease,box-shadow .15s ease}
+.qr-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px #0000000d}
+.qr-card img{width:132px;height:132px;background:#fff;padding:8px;border-radius:8px;border:1px solid #eee7d8}
+.qr-card .qr-name{font-family:"Oswald",Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.03em;font-size:16px;line-height:1.2}
+.qr-card .qr-cat{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 footer{text-align:center;padding:24px;color:var(--muted);font-size:13px}
-.note{font-family:"Caveat",cursive;font-size:22px;color:var(--gold)}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
-@media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.grid{grid-template-columns:1fr}.card-top{height:110px}.section-head{align-items:flex-start;flex-direction:column}}
+footer .made{display:block;margin-top:6px;font-family:"Caveat",cursive;font-size:20px;color:var(--green2)}
+footer .made b{color:var(--gold)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.qr-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.grid{grid-template-columns:1fr}.qr-grid{grid-template-columns:1fr}.card-top{height:110px}.section-head{align-items:flex-start;flex-direction:column}}
 </style></head>
 <body>
 <header>
   <div class="brand">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l7 7-9 9-7-7z"/><path d="M5 12l7 7"/><path d="M3 21l3-3"/></svg>
-    <span>МУЗЕЙ</span> ТРУДА
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22l12-12"/><path d="M19 7l6 6-3 3-6-6z"/><path d="M7 19l6 6"/></svg></span>
+    <span>МУЗЕЙ</span>&nbsp;ТРУДА
   </div>
-  <nav><a href="#/">Главная</a><a href="#/about">О музее</a></nav>
+  <nav><a href="#/">Главная</a><a href="#/collection">Инструменты</a><a href="#/about">О музее</a></nav>
 </header>
 <main id="app"></main>
-<footer>Виртуальный музей кабинета трудового обучения · Учебный демонстрационный проект</footer>
+<footer>Виртуальный музей кабинета трудового обучения · Учебный демонстрационный проект<span class="made">Made by <b>babay</b></span></footer>
 <script>
 const ICONS={
-  sherkhebel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M7 9V6M17 9V6"/><path d="M9 15v3h6v-3"/></svg>',
-  molotok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l7 7-4 4-7-7z"/><path d="M10 7L3 14l3 3 7-7"/></svg>',
-  pila:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l7-7 11 11-7 3z"/><path d="M8 13l2-2M11 16l2-2M14 19l2-2"/></svg>',
-  stameska:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l6-6"/><path d="M10 14l6-8 4 4-8 6z"/></svg>',
-  qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>',
+  sherkhebel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="6" rx="1.5"/><path d="M8 9V6M16 9V6"/><path d="M9 15v3h6v-3"/></svg>',
+  molotok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5-3.5 3.5-5-5z"/><path d="M11.5 7.5L4 15l3 3 7.5-7.5"/></svg>',
+  pila:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l8-8 10 10-8 3z"/><path d="M9 12l1.5-1.5M12 15l1.5-1.5M15 18l1.5-1.5"/></svg>',
+  stameska:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l6-6"/><path d="M10 14l5.5-7.5 4 4L12 16z"/></svg>',
+  qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>',
   phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',
   book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 3v18"/></svg>'
 };
@@ -85,8 +95,11 @@ function home(){app.innerHTML=`
 <div class="section-head"><div><div class="eyebrow">Наша коллекция</div><h2>Экспонаты музея</h2></div><div class="muted">Выберите инструмент, чтобы открыть его страницу</div></div>
 <section class="grid">${tools.map(t=>`<article class="card"><div class="card-top">${t.slug==='sherkhebel'?'<img src="assets/sherkhebel.webp" alt="Старинный деревянный рубанок">':(icons[t.slug]||ICONS.sherkhebel)}</div><div class="card-body"><div class="tag">${t.category}</div><h3>${t.name}</h3><p>${t.short}</p><a href="#/tools/${t.slug}">Изучить экспонат →</a></div></article>`).join('')}</section>
 <section class="how"><div class="step">${ICONS.qr}<b>1. Найдите QR-код</b><div class="muted">Код размещён рядом с настоящим инструментом.</div></div><div class="step">${ICONS.phone}<b>2. Наведите камеру</b><div class="muted">Телефон откроет отдельную страницу этого сайта.</div></div><div class="step">${ICONS.book}<b>3. Познакомьтесь с экспонатом</b><div class="muted">Читайте описание, историю и интересные факты.</div></div></section>`}
+function collection(){app.innerHTML=`
+<section class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">Экспозиция</div><h1>Инструменты</h1><p class="lead">QR-коды для каждого экспоната. Наведите камеру телефона или нажмите на название, чтобы открыть страницу инструмента.</p>
+<div class="qr-grid">${tools.map(t=>`<a class="qr-card" href="#/tools/${t.slug}"><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><span class="qr-name">${t.name}</span><span class="qr-cat">${t.category}</span></a>`).join('')}</div></section>`}
 function detail(slug){const t=tools.find(x=>x.slug===slug);if(!t){home();return}app.innerHTML=`
 <article class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">${t.category}</div><h1>${t.name}</h1><p class="lead">${t.short}</p>${t.slug==='sherkhebel'?'<img class="detail-photo" src="assets/sherkhebel.webp" alt="Фотография шерхебеля из школьного кабинета">':''}<div class="detail-grid"><div><h2>Описание инструмента</h2><p>${t.description}</p><h2>История</h2><p>${t.history}</p><h2>Интересные факты</h2><ul class="facts">${t.facts.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Правила безопасности</h2><p>${t.safety}</p></div><aside class="qrbox"><b>QR-код этого экспоната</b><p class="muted">После размещения сайта в интернете этот код можно распечатать и повесить рядом с инструментом.</p><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><small>Адрес страницы: #/tools/${t.slug}</small></aside></div></article>`}
-function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p></section>`}else home()}
+function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p></section>`}else home()}
 window.addEventListener('hashchange',render);render();
 </script></body></html>
