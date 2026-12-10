@@ -17,6 +17,7 @@ h1,h2,h3,.brand,nav a,.eyebrow,.button,.tag{font-family:"Oswald",Arial,sans-seri
 header{background:var(--green);color:white;padding:12px max(22px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
 .brand{font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:14px;font-size:15px}
 .brand-text{line-height:1.2}
+.brand-text small{display:block;margin-top:3px;font-size:11px;font-weight:500;letter-spacing:.12em;color:#a9bdaf;line-height:1.3}
 .brand span{color:var(--gold)}
 /* Стили для герба в шапке */
 .brand-logo{height:52px;width:auto;border-radius:6px;background:white;padding:2px;box-shadow:0 0 0 2px var(--gold)}
@@ -65,6 +66,7 @@ h1{font-size:clamp(34px,5.5vw,62px);line-height:1.02;max-width:760px;margin:14px
 .qr-card .qr-cat{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 footer{text-align:center;padding:28px 24px;color:var(--muted);font-size:13px;border-top:1px solid #e4dfd3;margin-top:20px;display:flex;flex-direction:column;align-items:center;gap:12px}
 footer .footer-logo{height:60px;width:auto;opacity:.9}
+footer .footer-note{font-size:12px;color:#8b968d;letter-spacing:.02em}
 footer .made{font-family:"Caveat",cursive;font-size:22px;color:var(--green2)}
 footer .made b{color:var(--gold)}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.qr-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
@@ -75,7 +77,7 @@ footer .made b{color:var(--gold)}
   <div class="brand">
     <!-- Герб в шапке -->
     <img src="assets/logo.png" alt="Герб СШ № 207 г. Минска" class="brand-logo">
-    <div class="brand-text"><span>Музей</span> кабинета<br>трудового обучения</div>
+    <div class="brand-text"><span>Музей</span> кабинета<br>трудового обучения<small>ГУО СШ № 207 г. Минска</small></div>
   </div>
   <nav><a href="#/">Главная</a><a href="#/collection">Инструменты</a><a href="#/about">О музее</a></nav>
 </header>
@@ -84,6 +86,7 @@ footer .made b{color:var(--gold)}
   <!-- Герб в подвале -->
   <img src="assets/logo.png" alt="Герб СШ № 207 г. Минска" class="footer-logo">
   <div>Виртуальный музей кабинета трудового обучения · ГУО СШ № 207 г. Минска</div>
+  <div class="footer-note">Сайт носит демонстрационный характер</div>
   <span class="made">Made by <b>babay</b></span>
 </footer>
 <script>
@@ -110,6 +113,6 @@ function collection(){app.innerHTML=`
 <div class="qr-grid">${tools.map(t=>`<a class="qr-card" href="#/tools/${t.slug}"><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><span class="qr-name">${t.name}</span><span class="qr-cat">${t.category}</span></a>`).join('')}</div></section>`}
 function detail(slug){const t=tools.find(x=>x.slug===slug);if(!t){home();return}app.innerHTML=`
 <article class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">${t.category}</div><h1>${t.name}</h1><p class="lead">${t.short}</p>${t.slug==='sherkhebel'?'<img class="detail-photo" src="assets/sherkhebel.webp" alt="Фотография шерхебеля из школьного кабинета">':''}<div class="detail-grid"><div><h2>Описание инструмента</h2><p>${t.description}</p><h2>История</h2><p>${t.history}</p><h2>Интересные факты</h2><ul class="facts">${t.facts.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Правила безопасности</h2><p>${t.safety}</p></div><aside class="qrbox"><b>QR-код этого экспоната</b><p class="muted">После размещения сайта в интернете этот код можно распечатать и повесить рядом с инструментом.</p><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><small>Адрес страницы: #/tools/${t.slug}</small></aside></div></article>`}
-function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения ГУО «Средняя школа № 207 г. Минска».</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p></section>`}else home()}
+function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения ГУО «Средняя школа № 207 г. Минска».</p><p>Экспозиция создана учащимися и педагогами школы.</p><p>Материалы экспозиции будут дополняться.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p></section>`}else home()}
 window.addEventListener('hashchange',render);render();
 </script></body></html>
