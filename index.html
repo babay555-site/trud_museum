@@ -69,6 +69,12 @@ footer .footer-logo{height:60px;width:auto;opacity:.9}
 footer .footer-note{font-size:12px;color:#8b968d;letter-spacing:.02em}
 footer .made{font-family:"Caveat",cursive;font-size:22px;color:var(--green2)}
 footer .made b{color:var(--gold)}
+footer .footer-note a{color:inherit;text-decoration:underline}
+.viewer{position:relative;margin-top:18px;background:#e7e2d6;border-radius:14px;overflow:hidden;height:clamp(360px,62vh,560px)}
+.viewer model-viewer{width:100%;height:100%;--poster-color:#e7e2d6;background:transparent;outline:none}
+.viewer .viewer-fallback{display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:var(--muted)}
+.viewer-hint{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--muted)}
+.viewer-hint span::before{content:"— "}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.qr-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
 @media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.grid{grid-template-columns:1fr}.qr-grid{grid-template-columns:1fr}.card-top{height:110px}.section-head{align-items:flex-start;flex-direction:column}.brand-logo{height:40px}}
 </style></head>
@@ -86,7 +92,7 @@ footer .made b{color:var(--gold)}
   <!-- Герб в подвале -->
   <img src="assets/logo.png" alt="Герб СШ № 207 г. Минска" class="footer-logo">
   <div>Виртуальный музей кабинета трудового обучения · ГУО СШ № 207 г. Минска</div>
-  <div class="footer-note">Сайт носит демонстрационный характер</div>
+  <div class="footer-note">Сайт носит демонстрационный характер · <a href="#/3d">3D-просмотр (тест)</a></div>
   <span class="made">Made by <b>babay</b></span>
 </footer>
 <script>
@@ -113,6 +119,15 @@ function collection(){app.innerHTML=`
 <div class="qr-grid">${tools.map(t=>`<a class="qr-card" href="#/tools/${t.slug}"><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><span class="qr-name">${t.name}</span><span class="qr-cat">${t.category}</span></a>`).join('')}</div></section>`}
 function detail(slug){const t=tools.find(x=>x.slug===slug);if(!t){home();return}app.innerHTML=`
 <article class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">${t.category}</div><h1>${t.name}</h1><p class="lead">${t.short}</p>${t.slug==='sherkhebel'?'<img class="detail-photo" src="assets/sherkhebel.webp" alt="Фотография шерхебеля из школьного кабинета">':''}<div class="detail-grid"><div><h2>Описание инструмента</h2><p>${t.description}</p><h2>История</h2><p>${t.history}</p><h2>Интересные факты</h2><ul class="facts">${t.facts.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Правила безопасности</h2><p>${t.safety}</p></div><aside class="qrbox"><b>QR-код этого экспоната</b><p class="muted">После размещения сайта в интернете этот код можно распечатать и повесить рядом с инструментом.</p><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><small>Адрес страницы: #/tools/${t.slug}</small></aside></div></article>`}
-function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения ГУО «Средняя школа № 207 г. Минска».</p><p>Экспозиция создана учащимися и педагогами школы.</p><p>Материалы экспозиции будут дополняться.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p></section>`}else home()}
+let modelViewerReady=null;
+function loadModelViewer(){if(!modelViewerReady){modelViewerReady=new Promise((resolve,reject)=>{const s=document.createElement('script');s.type='module';s.src='assets/vendor/model-viewer.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}return modelViewerReady}
+function model3d(){app.innerHTML=`
+<section class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">3D-просмотр · тест</div><h1>Тестовый 3D-экспонат</h1><p class="lead">Так будут выглядеть в музее трёхмерные модели инструментов. Для проверки технологии мы добавили скан игрового контроллера — он показывает, как предмет можно рассмотреть со всех сторон прямо в браузере.</p>
+<div class="viewer" id="viewer"><div class="viewer-fallback">Загрузка 3D-модели…</div></div>
+<div class="viewer-hint"><span>Вращение — мышью или пальцем</span><span>Приближение — колесом или щипком</span></div>
+<p class="muted" style="margin-top:18px">Это тестовая модель: скан очищен от фона и коврика, размер файла уменьшен для быстрой загрузки. В дальнейшем на этом месте появятся 3D-сканы настоящих инструментов кабинета трудового обучения.</p></section>`;
+const box=document.getElementById('viewer');
+loadModelViewer().then(()=>{box.innerHTML=`<model-viewer src="models/gamepad.glb" alt="Тестовая 3D-модель игрового контроллера" camera-controls touch-action="pan-y" shadow-intensity="1.1" exposure="1" environment-image="neutral" camera-orbit="0deg 55deg 115%" min-camera-orbit="auto 35deg auto" max-camera-orbit="auto 88deg auto" auto-rotate auto-rotate-delay="2500" rotation-per-second="14deg" interaction-prompt="auto"></model-viewer>`}).catch(()=>{box.innerHTML=`<div class="viewer-fallback">Не удалось загрузить 3D-просмотр. Проверьте подключение к интернету и обновите страницу.</div>`})}
+function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/3d')model3d();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения ГУО «Средняя школа № 207 г. Минска».</p><p>Экспозиция создана учащимися и педагогами школы.</p><p>Материалы экспозиции будут дополняться.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p><p><a class="button" href="#/3d">Открыть тестовый 3D-просмотр</a></p></section>`}else home()}
 window.addEventListener('hashchange',render);render();
 </script></body></html>
