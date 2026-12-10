@@ -1,2 +1,4 @@
 # trud_museum
-trudovoe obuchenie for good mark
+# Музей кабинета трудового обучения
+
+🔗 **[Открыть сайт музея](https://babay555-site.github.io/trud_museum/)**
