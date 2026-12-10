@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#24382f">
 <title>Музей кабинета трудового обучения</title>
+<meta name="description" content="Виртуальный музей кабинета трудового обучения: шерхебель, молоток, пила, стамеска. История инструментов, правила безопасности, QR-коды для экспонатов.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324382f'/%3E%3Cg fill='none' stroke='%23d8bd83' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 22l12-12'/%3E%3Cpath d='M19 7l6 6-3 3-6-6z'/%3E%3Cpath d='M7 19l6 6'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +21,7 @@ header{background:var(--green);color:white;padding:18px max(22px,calc((100% - 11
 .brand .logo svg{width:20px;height:20px;color:var(--gold)}
 nav a{color:#e8eee8;text-decoration:none;margin-left:20px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
 nav a:hover{color:var(--gold)}
-main{max-width:1100px;margin:auto;padding:28px 22px 60px}
+main{max-width:1100px;margin:auto;padding:28px 22px 60px;min-height:60vh}
 .hero{background:var(--green);color:white;border-radius:22px;padding:clamp(28px,6vw,64px);position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-40px;bottom:-60px;width:320px;height:320px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.2'%3E%3Cpath d='M14 3l7 7-9 9-7-7z'/%3E%3Cpath d='M5 12l7 7'/%3E%3Cpath d='M3 21l3-3'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-12deg)}
 .eyebrow{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
@@ -79,13 +80,9 @@ footer .made b{color:var(--gold)}
 <footer>Виртуальный музей кабинета трудового обучения · Учебный демонстрационный проект<span class="made">Made by <b>babay</b></span></footer>
 <script>
 const ICONS={
-  // QR-код: три квадрата с точками + крестик из квадратиков
   qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="5" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="16" y="5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="5" y="16" width="3" height="3" fill="currentColor" stroke="none"/><rect x="14" y="14" width="3" height="3" fill="currentColor" stroke="none"/><rect x="18" y="14" width="3" height="3" fill="currentColor" stroke="none"/><rect x="14" y="18" width="3" height="3" fill="currentColor" stroke="none"/><rect x="18" y="18" width="3" height="3" fill="currentColor" stroke="none"/></svg>',
-  // Телефон: скруглённый корпус + динамик снизу
   phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M10 18h4"/></svg>',
-  // Скрещённые ключ и отвёртка
   tools:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-2 2-6-6z"/><path d="M12 6L4 14l2 2 8-8"/><circle cx="6" cy="18" r="3"/><path d="M8 16l2 2"/></svg>',
-  // Инструменты-экспонаты (единая сетка, толщина 1.8)
   sherkhebel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="6" rx="1.5"/><path d="M8 9V6M16 9V6"/><path d="M9 15v3h6v-3"/></svg>',
   molotok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5-3.5 3.5-5-5z"/><path d="M11.5 7.5L4 15l3 3 7.5-7.5"/></svg>',
   pila:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l8-8 10 10-8 3z"/><path d="M9 12l1.5-1.5M12 15l1.5-1.5M15 18l1.5-1.5"/></svg>',
@@ -95,10 +92,10 @@ const tools=[{"slug":"sherkhebel","name":"Шерхебель","category":"Сто
 const icons={sherkhebel:ICONS.sherkhebel,molotok:ICONS.molotok,pila:ICONS.pila,stameska:ICONS.stameska};
 const app=document.getElementById('app');
 function home(){app.innerHTML=`
-<section class="hero"><div class="eyebrow">Школьный виртуальный музей</div><h1>Музей кабинета трудового обучения</h1><p>История инструментов, мастерства и труда. Изучайте экспонаты нашего кабинета, узнавайте, для чего они нужны и как менялись со временем.</p><a class="button" href="#/collection">Перейти к экспозиции →</a><div class="note">Экспонат за экспонатом — история труда</div></section>
+<section class="hero"><div class="eyebrow">Школьный виртуальный музей</div><h1>Музей кабинета трудового обучения</h1><p>История инструментов, мастерства и труда. Изучайте экспонаты нашего кабинета, узнавайте, для чего они нужны и как менялись со временем.</p><a class="button" href="#/collection">Перейти к экспозиции →</a></section>
 <div class="section-head"><div><div class="eyebrow">Наша коллекция</div><h2>Экспонаты музея</h2></div><div class="muted">Выберите инструмент, чтобы открыть его страницу</div></div>
 <section class="grid">${tools.map(t=>`<article class="card"><div class="card-top">${t.slug==='sherkhebel'?'<img src="assets/sherkhebel.webp" alt="Старинный деревянный рубанок">':(icons[t.slug]||ICONS.sherkhebel)}</div><div class="card-body"><div class="tag">${t.category}</div><h3>${t.name}</h3><p>${t.short}</p><a href="#/tools/${t.slug}">Изучить экспонат →</a></div></article>`).join('')}</section>
-<section class="how"><div class="step">${ICONS.qr}<b>1. Найдите QR-код</b><div class="muted">Код размещён рядом с настоящим инструментом.</div></div><div class="step">${ICONS.phone}<b>2. Наведите камеру</b><div class="muted">Телефон откроет отдельную страницу этого сайта.</div></div><div class="step">${ICONS.tools}<b>3. Познакомьтесь с экспонатом</b><div class="muted">Читайте описание, историю и интересные факты.</div></div></section>
+<section class="how"><div class="step">${ICONS.qr}<b>1. Найдите QR-код</b><div class="muted">Код размещён рядом с настоящим инструментом.</div></div><div class="step">${ICONS.phone}<b>2. Наведите камеру</b><div class="muted">Телефон откроет отдельную страницу этого сайта.</div></div><div class="step">${ICONS.tools}<b>3. Познакомьтесь с экспонатом</b><div class="muted">Читайте описание, историю и интересные факты.</div></div></section>`}
 function collection(){app.innerHTML=`
 <section class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">Экспозиция</div><h1>Инструменты</h1><p class="lead">QR-коды для каждого экспоната. Наведите камеру телефона или нажмите на название, чтобы открыть страницу инструмента.</p>
 <div class="qr-grid">${tools.map(t=>`<a class="qr-card" href="#/tools/${t.slug}"><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><span class="qr-name">${t.name}</span><span class="qr-cat">${t.category}</span></a>`).join('')}</div></section>`}
