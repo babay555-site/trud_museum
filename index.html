@@ -109,7 +109,9 @@ footer .footer-note a{color:inherit;text-decoration:underline}
 .dg-mark.is-active circle{fill:var(--gold);stroke:#7d5f3c;stroke-width:1.5}
 .dg-mark.is-active text{fill:var(--green)}
 .dg-mark:focus-visible circle{stroke:var(--gold);stroke-width:3}
-.cabinet-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:22px;align-items:start;margin-top:22px}
+.cabinet-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px}
+.plan-figure{max-width:760px;width:100%;margin:0 auto}
+.plan-legend{grid-template-columns:repeat(3,1fr);gap:12px 26px;max-width:760px;margin:0 auto}
 .plan-legend li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .plan-room{fill:#fbf7ec;stroke:#56665e;stroke-width:3}
 .plan-desk{fill:#e6d3ae;stroke:#7d5f3c;stroke-width:2}
@@ -121,9 +123,9 @@ footer .footer-note a{color:inherit;text-decoration:underline}
 .plan-hint{display:none}
 .plan-num circle{r:13}
 .plan-num text{font-size:15px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.qr-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.part-grid{grid-template-columns:1fr}.cabinet-grid{grid-template-columns:1fr}.plan-scroll svg{min-width:640px}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.qr-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.part-grid{grid-template-columns:1fr}.cabinet-grid{grid-template-columns:1fr}.plan-legend{grid-template-columns:repeat(2,1fr)}.plan-scroll svg{min-width:640px}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
 @media(max-width:760px){.plan-hint{display:block;font-size:12px;color:var(--muted);margin-top:6px;text-align:center}}
-@media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.grid{grid-template-columns:1fr}.qr-grid{grid-template-columns:1fr}.card-top{height:110px}.section-head{align-items:flex-start;flex-direction:column}.brand-logo{height:40px}}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.grid{grid-template-columns:1fr}.qr-grid{grid-template-columns:1fr}.plan-legend{grid-template-columns:1fr}.card-top{height:110px}.section-head{align-items:flex-start;flex-direction:column}.brand-logo{height:40px}}
 </style></head>
 <body>
 <header>
