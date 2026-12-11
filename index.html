@@ -177,10 +177,14 @@ function cabinet(){app.innerHTML=`
 <rect class="plan-window" x="300" y="27" width="200" height="10" rx="1"/>
 <rect class="plan-window" x="530" y="27" width="100" height="10" rx="1"/>
 <path d="M160,27 L160,37 M400,27 L400,37 M580,27 L580,37" stroke="#56665e" stroke-width="1.5"/>
+<rect class="plan-window" x="23" y="70" width="10" height="100" rx="1"/>
+<rect class="plan-window" x="23" y="190" width="10" height="100" rx="1"/>
+<rect class="plan-window" x="23" y="310" width="10" height="100" rx="1"/>
+<path d="M23,120 L33,120 M23,240 L33,240 M23,360 L33,360" stroke="#56665e" stroke-width="1.5"/>
 <rect x="754" y="85" width="12" height="75" fill="#fbf7ec"/>
 <path class="plan-door" d="M760,160 L840,112"/>
-<rect x="500" y="614" width="70" height="12" fill="#fbf7ec"/>
-<path class="plan-door" d="M505,620 L560,690"/>
+<rect x="610" y="614" width="70" height="12" fill="#fbf7ec"/>
+<path class="plan-door" d="M615,620 L670,690"/>
 <rect class="plan-metal" x="60" y="58" width="140" height="38" rx="3"/>
 <rect class="plan-metal" x="230" y="58" width="140" height="38" rx="3"/>
 <rect class="plan-metal" x="400" y="58" width="140" height="38" rx="3"/>
@@ -190,8 +194,8 @@ function cabinet(){app.innerHTML=`
 <path d="M30,380 L100,380" stroke="#7d5f3c" stroke-width="1.4"/>
 <rect class="plan-desk" x="205" y="375" width="220" height="65" rx="3"/>
 <path d="M278,375 L278,440 M352,375 L352,440" stroke="#7d5f3c" stroke-width="1.4"/>
-<rect class="plan-desk" x="710" y="315" width="50" height="240" rx="3"/>
-<path d="M710,395 L760,395 M710,475 L760,475" stroke="#7d5f3c" stroke-width="1.4"/>
+<rect class="plan-desk" x="710" y="315" width="50" height="155" rx="3"/>
+<path d="M710,395 L760,395" stroke="#7d5f3c" stroke-width="1.4"/>
 <rect class="plan-desk" x="160" y="108" width="44" height="70" rx="2"/>
 <rect class="plan-desk" x="245" y="108" width="44" height="70" rx="2"/>
 <rect class="plan-desk" x="330" y="108" width="44" height="70" rx="2"/>
@@ -206,10 +210,10 @@ function cabinet(){app.innerHTML=`
 <rect class="plan-desk" x="330" y="288" width="44" height="70" rx="2"/>
 <rect class="plan-desk" x="415" y="288" width="44" height="70" rx="2"/>
 <rect class="plan-desk" x="500" y="288" width="44" height="70" rx="2"/>
-<rect class="plan-metal" x="610" y="572" width="150" height="45" rx="3"/>
-<circle cx="650" cy="594" r="8" fill="#f0ece1" stroke="#56665e" stroke-width="1.8"/>
-<circle cx="700" cy="594" r="8" fill="#f0ece1" stroke="#56665e" stroke-width="1.8"/>
-<circle class="plan-accent" cx="505" cy="545" r="70"/>
+<rect class="plan-metal" x="710" y="470" width="50" height="147" rx="3"/>
+<circle cx="735" cy="505" r="8" fill="#f0ece1" stroke="#56665e" stroke-width="1.8"/>
+<circle cx="735" cy="550" r="8" fill="#f0ece1" stroke="#56665e" stroke-width="1.8"/>
+<path class="plan-accent" d="M435,620 A70,70 0 0 1 575,620 Z"/>
 <g class="dg-num plan-num">
   <circle cx="670" cy="210" r="10"/><text x="670" y="210">1</text>
   <circle cx="65" cy="330" r="10"/><text x="65" y="330">2</text>
@@ -220,13 +224,13 @@ function cabinet(){app.innerHTML=`
   <circle cx="300" cy="77" r="10"/><text x="300" y="77">4</text>
   <circle cx="470" cy="77" r="10"/><text x="470" y="77">4</text>
   <circle cx="620" cy="77" r="10"/><text x="620" y="77">4</text>
-  <circle cx="745" cy="594" r="10"/><text x="745" y="594">5</text>
-  <circle cx="505" cy="545" r="10"/><text x="505" y="545">6</text>
+  <circle cx="735" cy="595" r="10"/><text x="735" y="595">5</text>
+  <circle cx="505" cy="580" r="10"/><text x="505" y="580">6</text>
   <circle cx="800" cy="84" r="10"/><text x="800" y="84">7</text>
-  <circle cx="575" cy="660" r="10"/><text x="575" y="660">8</text>
+  <circle cx="690" cy="660" r="10"/><text x="690" y="660">8</text>
   <circle cx="400" cy="14" r="10"/><text x="400" y="14">9</text>
 </g>
-</svg></div><figcaption>План кабинета по схеме учителя. Пропорции условные.</figcaption><div class="plan-hint">Схему можно прокрутить вбок.</div></figure>
+</svg></div><figcaption>План кабинета. Пропорции условные.</figcaption><div class="plan-hint">Схему можно прокрутить вбок.</div></figure>
 <ol class="parts-legend plan-legend">
 <li><span class="n">1</span><span class="pt"><b>Стол учителя</b><span>рабочее место учителя</span></span></li>
 <li><span class="n">2</span><span class="pt"><b>Шкафы с инструментами и работами учеников</b><span>хранение инструментов и работ</span></span></li>
@@ -238,7 +242,6 @@ function cabinet(){app.innerHTML=`
 <li><span class="n">8</span><span class="pt"><b>Вход в кабинет</b></span></li>
 <li><span class="n">9</span><span class="pt"><b>Окна</b><span>естественное освещение</span></span></li>
 </ol></div>
-<h2>Экспонаты кабинета</h2><p class="muted">Четыре инструмента, с которыми можно познакомиться на страницах музея.</p>${toolCards()}
 <h2>Как проходит урок</h2><div class="how"><div class="step"><b>1. Инструктаж</b><div class="muted">Учитель объясняет задание, показывает приёмы работы и напоминает правила безопасности.</div></div><div class="step"><b>2. Практика</b><div class="muted">Разметка, обработка заготовки и сборка изделия. Каждый работает на своём верстаке.</div></div><div class="step"><b>3. Уборка</b><div class="muted">Инструменты возвращают на место, стружку убирают, рабочее место оставляют в порядке.</div></div></div>
 <h2>Правила поведения</h2><ul class="facts"><li>Входить в кабинет только с разрешения учителя.</li><li>Работать в спецодежде и только исправным инструментом.</li><li>Брать инструменты по назначению и с разрешения учителя.</li><li>Не оставлять инструменты на краю верстака.</li><li>После работы убрать рабочее место и вымыть руки.</li></ul>
 <p class="muted" style="margin-top:22px">План и материалы страницы будут дополняться фотографиями кабинета и экспозиции.</p>
