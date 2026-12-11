@@ -75,7 +75,29 @@ footer .footer-note a{color:inherit;text-decoration:underline}
 .viewer .viewer-fallback{display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:var(--muted)}
 .viewer-hint{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--muted)}
 .viewer-hint span::before{content:"— "}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.qr-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
+.device{margin-top:32px;padding-top:26px;border-top:1px solid #e4dfd3}
+.device h2{margin:0 0 6px}
+.device .device-lead{max-width:720px;margin:0 0 16px;color:var(--muted)}
+.part-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:22px;align-items:start}
+.diagram{margin:0;background:#f0ece1;border:1px solid #e4dfd3;border-radius:12px;padding:10px}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.dg-wood{fill:#e6d3ae;stroke:#7d5f3c;stroke-width:2.4;stroke-linejoin:round}
+.dg-wood2{fill:#d5bd93;stroke:#7d5f3c;stroke-width:2.2;stroke-linejoin:round}
+.dg-metal{fill:#cfd8d4;stroke:#56665e;stroke-width:2.4;stroke-linejoin:round}
+.dg-metal2{fill:#a3b2aa;stroke:#56665e;stroke-width:2.2;stroke-linejoin:round}
+.dg-ink{fill:none;stroke:#56665e;stroke-width:2;stroke-linecap:round}
+.dg-accent{fill:#d8bd83;stroke:#a98f56;stroke-width:1.6;stroke-linejoin:round}
+.dg-edge{stroke:#c9a45f;stroke-width:3.5;stroke-linecap:round;fill:none}
+.dg-lead{stroke:#9aa79b;stroke-width:1.3;stroke-dasharray:3 3;fill:none}
+.dg-num circle{fill:#24382f}
+.dg-num text{fill:#fff;font-family:"Oswald",Arial,sans-serif;font-size:11px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.parts-legend{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.parts-legend li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.parts-legend .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:11px;font-family:"Oswald",Arial,sans-serif;font-weight:600;margin-top:1px}
+.parts-legend b{display:block;font-weight:600;font-family:"Oswald",Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase;font-size:14px;line-height:1.3}
+.parts-legend span{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.qr-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.part-grid{grid-template-columns:1fr}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
 @media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.grid{grid-template-columns:1fr}.qr-grid{grid-template-columns:1fr}.card-top{height:110px}.section-head{align-items:flex-start;flex-direction:column}.brand-logo{height:40px}}
 </style></head>
 <body>
@@ -95,6 +117,7 @@ footer .footer-note a{color:inherit;text-decoration:underline}
   <div class="footer-note">Сайт носит демонстрационный характер · <a href="#/3d">3D-просмотр (тест)</a></div>
   <span class="made">Made by <b>babay</b></span>
 </footer>
+<script src="assets/diagrams.js"></script>
 <script>
 const ICONS={
   /* Иконки: Lucide (ISC), Tabler Icons (MIT), Iconaut (MIT), IconOven (MIT) */
@@ -117,8 +140,9 @@ function home(){app.innerHTML=`
 function collection(){app.innerHTML=`
 <section class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">Экспозиция</div><h1>Инструменты</h1><p class="lead">QR-коды для каждого экспоната. Наведите камеру телефона или нажмите на название, чтобы открыть страницу инструмента.</p>
 <div class="qr-grid">${tools.map(t=>`<a class="qr-card" href="#/tools/${t.slug}"><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><span class="qr-name">${t.name}</span><span class="qr-cat">${t.category}</span></a>`).join('')}</div></section>`}
+function device(slug){const d=window.DIAGRAMS&&window.DIAGRAMS[slug];if(!d)return '';return `<section class="device"><h2>Устройство инструмента</h2><p class="device-lead">На схеме отмечены основные части. Цифры на рисунке соответствуют списку.</p><div class="part-grid"><figure class="diagram">${d.svg}<figcaption>Схема устройства. Пропорции условны.</figcaption></figure><ol class="parts-legend">${d.parts.map((p,i)=>`<li><span class="n">${i+1}</span><div><b>${p[0]}</b><span>${p[1]}</span></div></li>`).join('')}</ol></div></section>`}
 function detail(slug){const t=tools.find(x=>x.slug===slug);if(!t){home();return}app.innerHTML=`
-<article class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">${t.category}</div><h1>${t.name}</h1><p class="lead">${t.short}</p>${t.slug==='sherkhebel'?'<img class="detail-photo" src="assets/sherkhebel.webp" alt="Фотография шерхебеля из школьного кабинета">':''}<div class="detail-grid"><div><h2>Описание инструмента</h2><p>${t.description}</p><h2>История</h2><p>${t.history}</p><h2>Интересные факты</h2><ul class="facts">${t.facts.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Правила безопасности</h2><p>${t.safety}</p></div><aside class="qrbox"><b>QR-код этого экспоната</b><p class="muted">После размещения сайта в интернете этот код можно распечатать и повесить рядом с инструментом.</p><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><small>Адрес страницы: #/tools/${t.slug}</small></aside></div></article>`}
+<article class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">${t.category}</div><h1>${t.name}</h1><p class="lead">${t.short}</p>${t.slug==='sherkhebel'?'<img class="detail-photo" src="assets/sherkhebel.webp" alt="Фотография шерхебеля из школьного кабинета">':''}<div class="detail-grid"><div><h2>Описание инструмента</h2><p>${t.description}</p><h2>История</h2><p>${t.history}</p><h2>Интересные факты</h2><ul class="facts">${t.facts.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Правила безопасности</h2><p>${t.safety}</p></div><aside class="qrbox"><b>QR-код этого экспоната</b><p class="muted">После размещения сайта в интернете этот код можно распечатать и повесить рядом с инструментом.</p><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><small>Адрес страницы: #/tools/${t.slug}</small></aside></div>${device(t.slug)}</article>`}
 let modelViewerReady=null;
 function loadModelViewer(){if(!modelViewerReady){modelViewerReady=new Promise((resolve,reject)=>{const s=document.createElement('script');s.type='module';s.src='assets/vendor/model-viewer.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}return modelViewerReady}
 function model3d(){app.innerHTML=`
