@@ -56,23 +56,23 @@ window.DIAGRAMS = {
     svg: `<svg viewBox="0 0 440 240" role="img" aria-label="Схема устройства молотка">
 <title>Устройство молотка</title>
 <g class="dg-lead">
-  <path d="M84,66 L160,66"/>
-  <path d="M382,72 L301,72"/>
+  <path d="M84,66 L182,66"/>
+  <path d="M382,72 L291,72"/>
   <path d="M290,176 L240,176"/>
-  <path d="M190,22 L222,34"/>
+  <path d="M190,22 L222,36"/>
 </g>
 <g class="dg-body">
-  <path class="dg-wood" d="M209,94 L243,94 L238,220 Q237,232 226,232 Q215,232 214,220 Z"/>
-  <path class="dg-metal" d="M166,58 Q166,50 174,50 L262,51 L295,66 L295,80 L262,95 L174,95 Q166,95 166,87 Z"/>
-  <path class="dg-metal2" d="M166,58 L166,87 L174,87 L174,58 Z"/>
-  <path class="dg-ink" d="M262,51 L262,95"/>
-  <path class="dg-ink" d="M216,106 L240,106"/>
+  <path class="dg-wood" d="M211,91 L241,91 L236,226 Q235,238 226,238 Q217,238 216,226 Z"/>
+  <path class="dg-metal" d="M188,60 Q188,52 196,52 L258,53 L285,66 L285,78 L258,91 L196,91 Q188,91 188,83 Z"/>
+  <path class="dg-metal2" d="M188,60 L188,83 L196,83 L196,60 Z"/>
+  <path class="dg-ink" d="M258,53 L258,91"/>
+  <path class="dg-ink" d="M216,106 L236,106"/>
   <path class="dg-ink" d="M221,122 L231,122"/>
-  <path class="dg-wood2" d="M212,50 L242,50 L236,30 L218,30 Z"/>
-  <path class="dg-ink" d="M227,30 L227,50"/>
+  <path class="dg-wood2" d="M212,52 L242,52 L236,32 L218,32 Z"/>
+  <path class="dg-ink" d="M227,32 L227,52"/>
 </g>
 <g class="dg-num">
-  <circle cx="226" cy="72" r="10"/><text x="226" y="72">1</text>
+  <circle cx="226" cy="71" r="10"/><text x="226" y="71">1</text>
   <circle cx="70" cy="66" r="10"/><text x="70" y="66">2</text>
   <circle cx="392" cy="72" r="10"/><text x="392" y="72">3</text>
   <circle cx="302" cy="176" r="10"/><text x="302" y="176">4</text>
