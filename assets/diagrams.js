@@ -56,23 +56,23 @@ window.DIAGRAMS = {
     svg: `<svg viewBox="0 0 440 240" role="img" aria-label="Схема устройства молотка">
 <title>Устройство молотка</title>
 <g class="dg-lead">
-  <path d="M84,66 L112,66"/>
-  <path d="M382,72 L352,72"/>
-  <path d="M290,176 L242,176"/>
-  <path d="M190,22 L223,34"/>
+  <path d="M84,66 L160,66"/>
+  <path d="M382,72 L301,72"/>
+  <path d="M290,176 L240,176"/>
+  <path d="M190,22 L222,34"/>
 </g>
 <g class="dg-body">
-  <path class="dg-metal" d="M118,50 Q118,40 128,40 L298,42 L346,64 L346,80 L298,102 L128,102 Q118,102 118,92 Z"/>
-  <path class="dg-metal2" d="M118,50 L118,92 L128,92 L128,50 Z"/>
-  <path class="dg-ink" d="M298,42 L298,102"/>
-  <path class="dg-wood" d="M206,98 L246,98 L238,200 Q237,212 226,212 Q215,212 214,200 Z"/>
-  <path class="dg-ink" d="M214,106 L238,106"/>
-  <path class="dg-ink" d="M222,122 L232,122"/>
-  <path class="dg-wood2" d="M212,42 L242,42 L236,22 L218,22 Z"/>
-  <path class="dg-ink" d="M227,22 L227,42"/>
+  <path class="dg-wood" d="M209,94 L243,94 L238,220 Q237,232 226,232 Q215,232 214,220 Z"/>
+  <path class="dg-metal" d="M166,58 Q166,50 174,50 L262,51 L295,66 L295,80 L262,95 L174,95 Q166,95 166,87 Z"/>
+  <path class="dg-metal2" d="M166,58 L166,87 L174,87 L174,58 Z"/>
+  <path class="dg-ink" d="M262,51 L262,95"/>
+  <path class="dg-ink" d="M216,106 L240,106"/>
+  <path class="dg-ink" d="M221,122 L231,122"/>
+  <path class="dg-wood2" d="M212,50 L242,50 L236,30 L218,30 Z"/>
+  <path class="dg-ink" d="M227,30 L227,50"/>
 </g>
 <g class="dg-num">
-  <circle cx="250" cy="68" r="10"/><text x="250" y="68">1</text>
+  <circle cx="226" cy="72" r="10"/><text x="226" y="72">1</text>
   <circle cx="70" cy="66" r="10"/><text x="70" y="66">2</text>
   <circle cx="392" cy="72" r="10"/><text x="392" y="72">3</text>
   <circle cx="302" cy="176" r="10"/><text x="302" y="176">4</text>
@@ -126,7 +126,6 @@ window.DIAGRAMS = {
 </g>
 <g class="dg-body">
   <path class="dg-wood" d="M46,120 Q46,100 66,100 L150,102 L150,138 L66,140 Q46,140 46,120 Z"/>
-  <path class="dg-ink" d="M62,112 C92,106 120,108 146,106"/>
   <rect class="dg-metal2" x="146" y="99" width="18" height="42" rx="4"/>
   <path class="dg-metal" d="M164,110 L356,110 L356,118 L300,132 L164,132 Z"/>
   <path class="dg-ink" d="M300,132 L356,118"/>
