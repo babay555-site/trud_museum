@@ -93,11 +93,32 @@ footer .footer-note a{color:inherit;text-decoration:underline}
 .dg-num circle{fill:#24382f}
 .dg-num text{fill:#fff;font-family:"Oswald",Arial,sans-serif;font-size:11px;font-weight:600;text-anchor:middle;dominant-baseline:central}
 .parts-legend{list-style:none;margin:0;padding:0;display:grid;gap:11px}
-.parts-legend li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.parts-legend li{margin:0}
 .parts-legend .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:11px;font-family:"Oswald",Arial,sans-serif;font-weight:600;margin-top:1px}
 .parts-legend b{display:block;font-weight:600;font-family:"Oswald",Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase;font-size:14px;line-height:1.3}
-.parts-legend span{display:block;color:var(--muted);font-size:13px;line-height:1.4}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.qr-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.part-grid{grid-template-columns:1fr}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
+.parts-legend .pt{display:block;font-size:14px}
+.parts-legend .pt span{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.part-row{display:flex;gap:10px;align-items:flex-start;width:100%;padding:3px 4px;margin:-3px -4px;border:1px solid transparent;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.part-row:hover{background:#f0ece1}
+.part-row.is-active{background:#efe3c6;border-color:#e2d2aa}
+.part-row.is-active .n{background:var(--gold);color:var(--green)}
+.part-row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dg-mark{cursor:pointer;outline:none}
+.dg-mark circle{transition:fill .15s ease,stroke .15s ease}
+.dg-mark:hover circle{fill:#3c5a4a}
+.dg-mark.is-active circle{fill:var(--gold);stroke:#7d5f3c;stroke-width:1.5}
+.dg-mark.is-active text{fill:var(--green)}
+.dg-mark:focus-visible circle{stroke:var(--gold);stroke-width:3}
+.cabinet-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:22px;align-items:start;margin-top:22px}
+.plan-legend li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.plan-room{fill:#fbf7ec;stroke:#56665e;stroke-width:3}
+.plan-desk{fill:#e6d3ae;stroke:#7d5f3c;stroke-width:2}
+.plan-metal{fill:#cfd8d4;stroke:#56665e;stroke-width:2}
+.plan-board{fill:#2f4a3c;stroke:#24382f;stroke-width:1.5}
+.plan-window{fill:#fff;stroke:#56665e;stroke-width:2}
+.plan-door{fill:none;stroke:#7d5f3c;stroke-width:2.2;stroke-linecap:round}
+.plan-door-arc{fill:none;stroke:#9aa79b;stroke-width:1.4;stroke-dasharray:4 4}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.qr-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.part-grid{grid-template-columns:1fr}.cabinet-grid{grid-template-columns:1fr}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
 @media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.grid{grid-template-columns:1fr}.qr-grid{grid-template-columns:1fr}.card-top{height:110px}.section-head{align-items:flex-start;flex-direction:column}.brand-logo{height:40px}}
 </style></head>
 <body>
@@ -107,7 +128,7 @@ footer .footer-note a{color:inherit;text-decoration:underline}
     <img src="assets/logo.png" alt="Герб СШ № 207 г. Минска" class="brand-logo">
     <div class="brand-text"><span>Музей</span> кабинета<br>трудового обучения<small>ГУО СШ № 207 г. Минска</small></div>
   </div>
-  <nav><a href="#/">Главная</a><a href="#/collection">Инструменты</a><a href="#/about">О музее</a></nav>
+  <nav><a href="#/">Главная</a><a href="#/collection">Инструменты</a><a href="#/cabinet">Кабинет</a><a href="#/about">О музее</a></nav>
 </header>
 <main id="app"></main>
 <footer>
@@ -132,17 +153,107 @@ const ICONS={
 const tools=[{"slug":"sherkhebel","name":"Шерхебель","category":"Столярные инструменты","short":"Ручной столярный инструмент для грубого первоначального строгания древесины.","description":"Шерхебель — разновидность ручного рубанка, которую используют для первичной, более грубой обработки древесины. Им снимают сравнительно толстую стружку, чтобы быстро убрать неровности и подготовить поверхность к дальнейшему строганию. У шерхебеля обычно узкая колодка и нож с закруглённой режущей кромкой.","history":"Шерхебель относится к традиционным ручным столярным инструментам. До широкого распространения электрических станков и рубанков он помогал мастерам вручную подготавливать деревянные заготовки. После грубой обработки шерхебелем поверхность обычно выравнивали другими рубанками.","facts":["Шерхебель предназначен прежде всего для первоначальной грубой обработки дерева.","Его нож отличается закруглённой режущей кромкой.","После шерхебеля поверхность обычно дополнительно обрабатывают рубанком для более чистого строгания."],"safety":"Заготовку необходимо надёжно закрепить. Работать нужно аккуратно, направляя инструмент от себя, не касаясь режущей кромки. Перед работой проверяют исправность инструмента."},{"slug":"molotok","name":"Молоток","category":"Слесарные и столярные инструменты","short":"Инструмент для ударных работ и забивания крепежа.","description":"Молоток состоит из рукоятки и металлической головки. Им забивают гвозди, выполняют сборочные и другие работы. Форма головки зависит от назначения инструмента.","history":"Молоток — один из древнейших инструментов человека. Сначала для ударов использовали камни, позднее появились металлические головки и удобные рукоятки.","facts":["Головки молотков бывают разной формы и массы.","Столярный молоток часто используют при работе с гвоздями.","Рукоятки делают из дерева, металла и современных материалов."],"safety":"Перед работой проверяют, что головка надёжно закреплена. Нельзя использовать инструмент с повреждённой рукояткой."},{"slug":"pila","name":"Ручная пила","category":"Столярные инструменты","short":"Инструмент для распиливания древесины и других материалов.","description":"Ручная пила имеет полотно с зубьями и рукоятку. При движении полотна зубья постепенно разделяют материал по линии распила.","history":"Пилы с металлическими зубьями получили широкое распространение после развития металлургии. Их конструкция совершенствовалась, чтобы распил был точнее и удобнее.","facts":["Размер и форма зубьев зависят от материала и задачи.","Для разных видов работ существуют разные пилы.","Полотно пилы обычно делают из стали."],"safety":"Заготовку нужно надёжно закрепить. Работать следует спокойно, не направляя полотно на себя и окружающих."},{"slug":"stameska","name":"Стамеска","category":"Столярные инструменты","short":"Ручной инструмент для обработки и выборки древесины.","description":"Стамеска состоит из стального полотна с режущей кромкой и рукоятки. Ею обрабатывают деревянные детали, делают пазы и выбирают небольшие участки материала.","history":"Стамески применяются в столярном и плотницком деле много веков. Разные формы полотна позволяют выполнять разнообразные виды обработки.","facts":["Стамески различаются шириной и формой лезвия.","Инструмент используют для точной ручной обработки дерева.","Рукоятки могут быть деревянными или пластиковыми."],"safety":"Режущую кромку направляют от себя. Заготовку закрепляют, а инструмент хранят с защитой лезвия."}];
 const icons={sherkhebel:ICONS.sherkhebel,molotok:ICONS.molotok,pila:ICONS.pila,stameska:ICONS.stameska};
 const app=document.getElementById('app');
+function toolCards(){return `<section class="grid">${tools.map(t=>`<article class="card"><div class="card-top">${t.slug==='sherkhebel'?'<img src="assets/sherkhebel.webp" alt="Старинный деревянный рубанок">':(icons[t.slug]||ICONS.sherkhebel)}</div><div class="card-body"><div class="tag">${t.category}</div><h3>${t.name}</h3><p>${t.short}</p><a href="#/tools/${t.slug}">Изучить экспонат →</a></div></article>`).join('')}</section>`}
 function home(){app.innerHTML=`
 <section class="hero"><div class="eyebrow">Школьный виртуальный музей</div><h1>Музей кабинета трудового обучения</h1><p>История инструментов, мастерства и труда. Изучайте экспонаты нашего кабинета, узнавайте, для чего они нужны и как менялись со временем.</p><a class="button" href="#/collection">Перейти к экспозиции →</a></section>
 <div class="section-head"><div><div class="eyebrow">Наша коллекция</div><h2>Экспонаты музея</h2></div><div class="muted">Выберите инструмент, чтобы открыть его страницу</div></div>
-<section class="grid">${tools.map(t=>`<article class="card"><div class="card-top">${t.slug==='sherkhebel'?'<img src="assets/sherkhebel.webp" alt="Старинный деревянный рубанок">':(icons[t.slug]||ICONS.sherkhebel)}</div><div class="card-body"><div class="tag">${t.category}</div><h3>${t.name}</h3><p>${t.short}</p><a href="#/tools/${t.slug}">Изучить экспонат →</a></div></article>`).join('')}</section>
+${toolCards()}
 <section class="how"><div class="step">${ICONS.qr}<b>1. Найдите QR-код</b><div class="muted">Код размещён рядом с настоящим инструментом.</div></div><div class="step">${ICONS.phone}<b>2. Наведите камеру</b><div class="muted">Телефон откроет отдельную страницу этого сайта.</div></div><div class="step">${ICONS.tools}<b>3. Познакомьтесь с экспонатом</b><div class="muted">Читайте описание, историю и интересные факты.</div></div></section>`}
 function collection(){app.innerHTML=`
 <section class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">Экспозиция</div><h1>Инструменты</h1><p class="lead">QR-коды для каждого экспоната. Наведите камеру телефона или нажмите на название, чтобы открыть страницу инструмента.</p>
 <div class="qr-grid">${tools.map(t=>`<a class="qr-card" href="#/tools/${t.slug}"><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><span class="qr-name">${t.name}</span><span class="qr-cat">${t.category}</span></a>`).join('')}</div></section>`}
-function device(slug){const d=window.DIAGRAMS&&window.DIAGRAMS[slug];if(!d)return '';return `<section class="device"><h2>Устройство инструмента</h2><p class="device-lead">На схеме отмечены основные части. Цифры на рисунке соответствуют списку.</p><div class="part-grid"><figure class="diagram">${d.svg}<figcaption>Схема устройства. Пропорции условны.</figcaption></figure><ol class="parts-legend">${d.parts.map((p,i)=>`<li><span class="n">${i+1}</span><div><b>${p[0]}</b><span>${p[1]}</span></div></li>`).join('')}</ol></div></section>`}
+function cabinet(){app.innerHTML=`
+<section class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">Экспозиция</div><h1>Кабинет трудового обучения</h1><p class="lead">Кабинет трудового обучения — место, где школьники знакомятся с материалами, инструментами и приёмами ручной работы. Здесь же собрана экспозиция нашего музея.</p>
+<div class="cabinet-grid"><figure class="diagram"><svg viewBox="0 0 520 320" role="img" aria-label="Схема кабинета трудового обучения">
+<title>План кабинета трудового обучения</title>
+<rect class="plan-room" x="18" y="22" width="484" height="276" rx="4"/>
+<rect class="plan-window" x="58" y="18" width="86" height="9" rx="1"/>
+<rect class="plan-window" x="376" y="18" width="86" height="9" rx="1"/>
+<path d="M101,18 L101,27 M419,18 L419,27" stroke="#56665e" stroke-width="1.5"/>
+<rect class="plan-board" x="200" y="20" width="120" height="8" rx="1"/>
+<rect x="332" y="292" width="56" height="12" fill="#fbf7ec"/>
+<path class="plan-door" d="M332,298 L332,262"/>
+<path class="plan-door-arc" d="M332,262 A36,36 0 0 1 368,298"/>
+<rect class="plan-desk" x="198" y="52" width="124" height="34" rx="3"/>
+<rect class="plan-desk" x="452" y="110" width="38" height="110" rx="3"/>
+<path d="M452,165 L490,165" stroke="#7d5f3c" stroke-width="1.6"/>
+<rect class="plan-desk" x="90" y="120" width="100" height="34" rx="3"/>
+<rect class="plan-metal" x="176" y="128" width="9" height="18"/>
+<rect class="plan-desk" x="215" y="120" width="100" height="34" rx="3"/>
+<rect class="plan-metal" x="301" y="128" width="9" height="18"/>
+<rect class="plan-desk" x="340" y="120" width="100" height="34" rx="3"/>
+<rect class="plan-metal" x="426" y="128" width="9" height="18"/>
+<rect class="plan-desk" x="90" y="205" width="100" height="34" rx="3"/>
+<rect class="plan-metal" x="176" y="213" width="9" height="18"/>
+<rect class="plan-desk" x="215" y="205" width="100" height="34" rx="3"/>
+<rect class="plan-metal" x="301" y="213" width="9" height="18"/>
+<rect class="plan-desk" x="340" y="205" width="100" height="34" rx="3"/>
+<rect class="plan-metal" x="426" y="213" width="9" height="18"/>
+<rect class="plan-metal" x="50" y="246" width="112" height="36" rx="3"/>
+<circle cx="76" cy="264" r="9" fill="#f0ece1" stroke="#56665e" stroke-width="2"/>
+<path d="M96,252 L144,252 M96,266 L144,266" stroke="#56665e" stroke-width="2"/>
+<g class="dg-num">
+  <circle cx="265" cy="222" r="10"/><text x="265" y="222">1</text>
+  <circle cx="471" cy="162" r="10"/><text x="471" y="162">2</text>
+  <circle cx="100" cy="264" r="10"/><text x="100" y="264">3</text>
+  <circle cx="260" cy="69" r="10"/><text x="260" y="69">4</text>
+  <circle cx="300" cy="42" r="10"/><text x="300" y="42">5</text>
+  <circle cx="100" cy="44" r="10"/><text x="100" y="44">6</text>
+</g>
+</svg><figcaption>План кабинета. Схема условная: расположение мебели можно уточнить под свой кабинет.</figcaption></figure>
+<ol class="parts-legend plan-legend">
+<li><span class="n">1</span><span class="pt"><b>Верстаки</b><span>рабочие места для пиления, строгания и сборки</span></span></li>
+<li><span class="n">2</span><span class="pt"><b>Шкафы и стенд</b><span>хранение инструментов и наглядных пособий</span></span></li>
+<li><span class="n">3</span><span class="pt"><b>Станки и оборудование</b><span>для сверления и обработки заготовок</span></span></li>
+<li><span class="n">4</span><span class="pt"><b>Стол учителя</b><span>место инструктажа и показа приёмов работы</span></span></li>
+<li><span class="n">5</span><span class="pt"><b>Классная доска</b><span>схемы, чертежи и правила безопасности</span></span></li>
+<li><span class="n">6</span><span class="pt"><b>Окна</b><span>естественное освещение рабочих мест</span></span></li>
+</ol></div>
+<h2>Экспонаты кабинета</h2><p class="muted">Четыре инструмента, с которыми можно познакомиться на страницах музея.</p>${toolCards()}
+<h2>Как проходит урок</h2><div class="how"><div class="step"><b>1. Инструктаж</b><div class="muted">Учитель объясняет задание, показывает приёмы работы и напоминает правила безопасности.</div></div><div class="step"><b>2. Практика</b><div class="muted">Разметка, обработка заготовки и сборка изделия. Каждый работает на своём верстаке.</div></div><div class="step"><b>3. Уборка</b><div class="muted">Инструменты возвращают на место, стружку убирают, рабочее место оставляют в порядке.</div></div></div>
+<h2>Правила поведения</h2><ul class="facts"><li>Входить в кабинет только с разрешения учителя.</li><li>Работать в спецодежде и только исправным инструментом.</li><li>Брать инструменты по назначению и с разрешения учителя.</li><li>Не оставлять инструменты на краю верстака.</li><li>После работы убрать рабочее место и вымыть руки.</li></ul>
+<p class="muted" style="margin-top:22px">План и материалы страницы будут дополняться фотографиями кабинета и экспозиции.</p>
+</section>`}
+function device(slug){const d=window.DIAGRAMS&&window.DIAGRAMS[slug];if(!d)return '';return `<section class="device"><h2>Устройство инструмента</h2><p class="device-lead">На схеме отмечены основные части. Нажмите на номер или на название детали — она подсветится.</p><div class="part-grid"><figure class="diagram">${d.svg}<figcaption>Схема устройства. Пропорции условны.</figcaption></figure><ol class="parts-legend">${d.parts.map((p,i)=>`<li><button type="button" class="part-row" data-part="${i+1}" aria-pressed="false"><span class="n">${i+1}</span><span class="pt"><b>${p[0]}</b><span>${p[1]}</span></span></button></li>`).join('')}</ol></div></section>`}
+function initDevice(){
+  const sec=app.querySelector('.device');if(!sec)return;
+  const num=sec.querySelector('.dg-num');
+  if(num){
+    const kids=[...num.children];
+    for(let i=0;i+1<kids.length;i+=2){
+      const n=i/2+1;
+      const mark=document.createElementNS('http://www.w3.org/2000/svg','g');
+      mark.setAttribute('class','dg-mark');
+      mark.setAttribute('data-part',n);
+      mark.setAttribute('tabindex','0');
+      mark.setAttribute('role','button');
+      const name=sec.querySelector(`.part-row[data-part="${n}"] b`);
+      mark.setAttribute('aria-label',`Деталь ${n}${name?': '+name.textContent:''}`);
+      num.insertBefore(mark,kids[i]);
+      mark.appendChild(kids[i]);mark.appendChild(kids[i+1]);
+    }
+  }
+  let active=null;
+  const select=(n)=>{
+    active=active===n?null:n;
+    sec.querySelectorAll('[data-part]').forEach(el=>{
+      const on=active!==null&&el.getAttribute('data-part')===active;
+      el.classList.toggle('is-active',on);
+      if(el.tagName==='BUTTON')el.setAttribute('aria-pressed',on?'true':'false');
+    });
+  };
+  sec.addEventListener('click',(e)=>{
+    const el=e.target.closest('[data-part]');
+    if(el&&sec.contains(el))select(el.getAttribute('data-part'));
+  });
+  sec.addEventListener('keydown',(e)=>{
+    const el=e.target.closest('.dg-mark');
+    if(!el||(e.key!=='Enter'&&e.key!==' '))return;
+    e.preventDefault();select(el.getAttribute('data-part'));
+  });
+}
 function detail(slug){const t=tools.find(x=>x.slug===slug);if(!t){home();return}app.innerHTML=`
-<article class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">${t.category}</div><h1>${t.name}</h1><p class="lead">${t.short}</p>${t.slug==='sherkhebel'?'<img class="detail-photo" src="assets/sherkhebel.webp" alt="Фотография шерхебеля из школьного кабинета">':''}<div class="detail-grid"><div><h2>Описание инструмента</h2><p>${t.description}</p><h2>История</h2><p>${t.history}</p><h2>Интересные факты</h2><ul class="facts">${t.facts.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Правила безопасности</h2><p>${t.safety}</p></div><aside class="qrbox"><b>QR-код этого экспоната</b><p class="muted">После размещения сайта в интернете этот код можно распечатать и повесить рядом с инструментом.</p><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><small>Адрес страницы: #/tools/${t.slug}</small></aside></div>${device(t.slug)}</article>`}
+<article class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">${t.category}</div><h1>${t.name}</h1><p class="lead">${t.short}</p>${t.slug==='sherkhebel'?'<img class="detail-photo" src="assets/sherkhebel.webp" alt="Фотография шерхебеля из школьного кабинета">':''}<div class="detail-grid"><div><h2>Описание инструмента</h2><p>${t.description}</p><h2>История</h2><p>${t.history}</p><h2>Интересные факты</h2><ul class="facts">${t.facts.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Правила безопасности</h2><p>${t.safety}</p></div><aside class="qrbox"><b>QR-код этого экспоната</b><p class="muted">После размещения сайта в интернете этот код можно распечатать и повесить рядом с инструментом.</p><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><small>Адрес страницы: #/tools/${t.slug}</small></aside></div>${device(t.slug)}</article>`;initDevice()}
 let modelViewerReady=null;
 function loadModelViewer(){if(!modelViewerReady){modelViewerReady=new Promise((resolve,reject)=>{const s=document.createElement('script');s.type='module';s.src='assets/vendor/model-viewer.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}return modelViewerReady}
 function model3d(){app.innerHTML=`
@@ -152,6 +263,6 @@ function model3d(){app.innerHTML=`
 <p class="muted" style="margin-top:18px">Это тестовая модель: скан очищен от фона и коврика, размер файла уменьшен для быстрой загрузки. В дальнейшем на этом месте появятся 3D-сканы настоящих инструментов кабинета трудового обучения.</p></section>`;
 const box=document.getElementById('viewer');
 loadModelViewer().then(()=>{box.innerHTML=`<model-viewer src="models/gamepad.glb" alt="Тестовая 3D-модель игрового контроллера" camera-controls touch-action="pan-y" shadow-intensity="1.1" exposure="1" environment-image="neutral" camera-orbit="0deg 55deg 115%" min-camera-orbit="auto 35deg auto" max-camera-orbit="auto 88deg auto" auto-rotate auto-rotate-delay="2500" rotation-per-second="14deg" interaction-prompt="auto"></model-viewer>`}).catch(()=>{box.innerHTML=`<div class="viewer-fallback">Не удалось загрузить 3D-просмотр. Проверьте подключение к интернету и обновите страницу.</div>`})}
-function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/3d')model3d();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения ГУО «Средняя школа № 207 г. Минска».</p><p>Экспозиция создана учащимися и педагогами школы.</p><p>Материалы экспозиции будут дополняться.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p><p><a class="button" href="#/3d">Открыть тестовый 3D-просмотр</a></p></section>`}else home()}
+function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/cabinet')cabinet();else if(path==='/3d')model3d();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения ГУО «Средняя школа № 207 г. Минска».</p><p>Экспозиция создана учащимися и педагогами школы.</p><p>Материалы экспозиции будут дополняться.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p><p><a class="button" href="#/cabinet">Кабинет и экспозиция</a></p><p><a class="button" href="#/3d">Открыть тестовый 3D-просмотр</a></p></section>`}else home()}
 window.addEventListener('hashchange',render);render();
 </script></body></html>
