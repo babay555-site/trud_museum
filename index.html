@@ -109,23 +109,8 @@ footer .footer-note a{color:inherit;text-decoration:underline}
 .dg-mark.is-active circle{fill:var(--gold);stroke:#7d5f3c;stroke-width:1.5}
 .dg-mark.is-active text{fill:var(--green)}
 .dg-mark:focus-visible circle{stroke:var(--gold);stroke-width:3}
-.cabinet-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px}
-.plan-figure{max-width:760px;width:100%;margin:0 auto}
-.plan-legend{grid-template-columns:repeat(3,1fr);gap:12px 26px;max-width:760px;margin:0 auto}
-.plan-legend li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
-.plan-room{fill:#fbf7ec;stroke:#56665e;stroke-width:3}
-.plan-desk{fill:#e6d3ae;stroke:#7d5f3c;stroke-width:2}
-.plan-metal{fill:#cfd8d4;stroke:#56665e;stroke-width:2}
-.plan-accent{fill:#efe3c6;stroke:#a98f56;stroke-width:2}
-.plan-window{fill:#fff;stroke:#56665e;stroke-width:2}
-.plan-door{fill:none;stroke:#7d5f3c;stroke-width:2.2;stroke-linecap:round}
-.plan-scroll{overflow-x:auto;overflow-y:hidden}
-.plan-hint{display:none}
-.plan-num circle{r:13}
-.plan-num text{font-size:15px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.qr-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.part-grid{grid-template-columns:1fr}.cabinet-grid{grid-template-columns:1fr}.plan-legend{grid-template-columns:repeat(2,1fr)}.plan-scroll svg{min-width:640px}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
-@media(max-width:760px){.plan-hint{display:block;font-size:12px;color:var(--muted);margin-top:6px;text-align:center}}
-@media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.grid{grid-template-columns:1fr}.qr-grid{grid-template-columns:1fr}.plan-legend{grid-template-columns:1fr}.card-top{height:110px}.section-head{align-items:flex-start;flex-direction:column}.brand-logo{height:40px}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.qr-grid{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.part-grid{grid-template-columns:1fr}.qrbox{max-width:300px}.how{grid-template-columns:1fr}}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}.grid{grid-template-columns:1fr}.qr-grid{grid-template-columns:1fr}.card-top{height:110px}.section-head{align-items:flex-start;flex-direction:column}.brand-logo{height:40px}}
 </style></head>
 <body>
 <header>
@@ -134,7 +119,7 @@ footer .footer-note a{color:inherit;text-decoration:underline}
     <img src="assets/logo.png" alt="Герб СШ № 207 г. Минска" class="brand-logo">
     <div class="brand-text"><span>Музей</span> кабинета<br>трудового обучения<small>ГУО СШ № 207 г. Минска</small></div>
   </div>
-  <nav><a href="#/">Главная</a><a href="#/collection">Инструменты</a><a href="#/cabinet">Кабинет</a><a href="#/about">О музее</a></nav>
+  <nav><a href="#/">Главная</a><a href="#/collection">Инструменты</a><a href="#/about">О музее</a></nav>
 </header>
 <main id="app"></main>
 <footer>
@@ -161,92 +146,13 @@ const icons={sherkhebel:ICONS.sherkhebel,molotok:ICONS.molotok,pila:ICONS.pila,s
 const app=document.getElementById('app');
 function toolCards(){return `<section class="grid">${tools.map(t=>`<article class="card"><div class="card-top">${t.slug==='sherkhebel'?'<img src="assets/sherkhebel.webp" alt="Старинный деревянный рубанок">':(icons[t.slug]||ICONS.sherkhebel)}</div><div class="card-body"><div class="tag">${t.category}</div><h3>${t.name}</h3><p>${t.short}</p><a href="#/tools/${t.slug}">Изучить экспонат →</a></div></article>`).join('')}</section>`}
 function home(){app.innerHTML=`
-<section class="hero"><div class="eyebrow">Школьный виртуальный музей</div><h1>Музей кабинета трудового обучения</h1><p>История инструментов, мастерства и труда. Изучайте экспонаты нашего кабинета, узнавайте, для чего они нужны и как менялись со временем.</p><a class="button" href="#/collection">Перейти к экспозиции →</a></section>
+<section class="hero"><div class="eyebrow">Школьный виртуальный музей</div><h1>Музей кабинета трудового обучения</h1><p>История инструментов, мастерства и труда. Изучайте экспонаты нашего музея, узнавайте, для чего они нужны и как менялись со временем.</p><a class="button" href="#/collection">Перейти к экспозиции →</a></section>
 <div class="section-head"><div><div class="eyebrow">Наша коллекция</div><h2>Экспонаты музея</h2></div><div class="muted">Выберите инструмент, чтобы открыть его страницу</div></div>
 ${toolCards()}
 <section class="how"><div class="step">${ICONS.qr}<b>1. Найдите QR-код</b><div class="muted">Код размещён рядом с настоящим инструментом.</div></div><div class="step">${ICONS.phone}<b>2. Наведите камеру</b><div class="muted">Телефон откроет отдельную страницу этого сайта.</div></div><div class="step">${ICONS.tools}<b>3. Познакомьтесь с экспонатом</b><div class="muted">Читайте описание, историю и интересные факты.</div></div></section>`}
 function collection(){app.innerHTML=`
 <section class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">Экспозиция</div><h1>Инструменты</h1><p class="lead">QR-коды для каждого экспоната. Наведите камеру телефона или нажмите на название, чтобы открыть страницу инструмента.</p>
 <div class="qr-grid">${tools.map(t=>`<a class="qr-card" href="#/tools/${t.slug}"><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><span class="qr-name">${t.name}</span><span class="qr-cat">${t.category}</span></a>`).join('')}</div></section>`}
-function cabinet(){app.innerHTML=`
-<section class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">Экспозиция</div><h1>Кабинет трудового обучения</h1><p class="lead">Кабинет трудового обучения — место, где школьники знакомятся с материалами, инструментами и приёмами ручной работы. Здесь же собрана экспозиция нашего музея.</p>
-<div class="cabinet-grid"><figure class="diagram plan-figure"><div class="plan-scroll"><svg viewBox="0 -8 860 718" role="img" aria-label="Схема кабинета трудового обучения">
-<title>План кабинета трудового обучения</title>
-<path class="plan-room" d="M30,34 L760,34 L760,620 L425,620 L425,440 L30,440 Z"/>
-<rect class="plan-window" x="70" y="27" width="180" height="10" rx="1"/>
-<rect class="plan-window" x="300" y="27" width="200" height="10" rx="1"/>
-<rect class="plan-window" x="530" y="27" width="100" height="10" rx="1"/>
-<path d="M160,27 L160,37 M400,27 L400,37 M580,27 L580,37" stroke="#56665e" stroke-width="1.5"/>
-<rect class="plan-window" x="23" y="50" width="10" height="100" rx="1"/>
-<rect class="plan-window" x="23" y="170" width="10" height="100" rx="1"/>
-<path d="M23,100 L33,100 M23,220 L33,220" stroke="#56665e" stroke-width="1.5"/>
-<rect x="754" y="85" width="12" height="75" fill="#fbf7ec"/>
-<path class="plan-door" d="M760,160 L835,160"/>
-<path d="M835,160 A75,75 0 0 0 760,85" fill="none" stroke="#9aa79b" stroke-width="1.4" stroke-dasharray="4 4"/>
-<rect x="615" y="614" width="70" height="12" fill="#fbf7ec"/>
-<path class="plan-door" d="M615,620 L615,690"/>
-<path d="M615,690 A70,70 0 0 0 685,620" fill="none" stroke="#9aa79b" stroke-width="1.4" stroke-dasharray="4 4"/>
-<rect class="plan-metal" x="60" y="58" width="140" height="38" rx="3"/>
-<rect class="plan-metal" x="230" y="58" width="140" height="38" rx="3"/>
-<rect class="plan-metal" x="400" y="58" width="140" height="38" rx="3"/>
-<rect class="plan-metal" x="575" y="58" width="90" height="38" rx="3"/>
-<rect class="plan-desk" x="640" y="140" width="60" height="140" rx="3"/>
-<rect class="plan-desk" x="30" y="280" width="70" height="160" rx="3"/>
-<path d="M30,380 L100,380" stroke="#7d5f3c" stroke-width="1.4"/>
-<rect class="plan-desk" x="205" y="375" width="220" height="65" rx="3"/>
-<path d="M278,375 L278,440 M352,375 L352,440" stroke="#7d5f3c" stroke-width="1.4"/>
-<rect class="plan-desk" x="710" y="315" width="50" height="155" rx="3"/>
-<path d="M710,395 L760,395" stroke="#7d5f3c" stroke-width="1.4"/>
-<rect class="plan-desk" x="60" y="118" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="145" y="118" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="230" y="118" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="315" y="118" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="400" y="118" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="60" y="203" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="145" y="203" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="230" y="203" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="315" y="203" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="400" y="203" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="145" y="288" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="230" y="288" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="315" y="288" width="44" height="70" rx="2"/>
-<rect class="plan-desk" x="400" y="288" width="44" height="70" rx="2"/>
-<rect class="plan-metal" x="710" y="470" width="50" height="147" rx="3"/>
-<circle cx="735" cy="505" r="8" fill="#f0ece1" stroke="#56665e" stroke-width="1.8"/>
-<circle cx="735" cy="550" r="8" fill="#f0ece1" stroke="#56665e" stroke-width="1.8"/>
-<path class="plan-accent" d="M435,620 A70,70 0 0 1 575,620 Z"/>
-<g class="dg-num plan-num">
-  <circle cx="670" cy="210" r="10"/><text x="670" y="210">1</text>
-  <circle cx="65" cy="330" r="10"/><text x="65" y="330">2</text>
-  <circle cx="315" cy="408" r="10"/><text x="315" y="408">2</text>
-  <circle cx="735" cy="435" r="10"/><text x="735" y="435">2</text>
-  <circle cx="422" cy="323" r="10"/><text x="422" y="323">3</text>
-  <circle cx="130" cy="77" r="10"/><text x="130" y="77">4</text>
-  <circle cx="300" cy="77" r="10"/><text x="300" y="77">4</text>
-  <circle cx="470" cy="77" r="10"/><text x="470" y="77">4</text>
-  <circle cx="620" cy="77" r="10"/><text x="620" y="77">4</text>
-  <circle cx="735" cy="595" r="10"/><text x="735" y="595">5</text>
-  <circle cx="505" cy="580" r="10"/><text x="505" y="580">6</text>
-  <circle cx="843" cy="105" r="10"/><text x="843" y="105">7</text>
-  <circle cx="700" cy="660" r="10"/><text x="700" y="660">8</text>
-  <circle cx="400" cy="14" r="10"/><text x="400" y="14">9</text>
-</g>
-</svg></div><figcaption>План кабинета. Пропорции условные.</figcaption><div class="plan-hint">Схему можно прокрутить вбок.</div></figure>
-<ol class="parts-legend plan-legend">
-<li><span class="n">1</span><span class="pt"><b>Стол учителя</b><span>рабочее место учителя</span></span></li>
-<li><span class="n">2</span><span class="pt"><b>Шкафы с инструментами и работами учеников</b><span>хранение инструментов и работ</span></span></li>
-<li><span class="n">3</span><span class="pt"><b>Верстаки</b><span>рабочие места для ручной обработки</span></span></li>
-<li><span class="n">4</span><span class="pt"><b>Станки</b><span>оборудование для обработки заготовок</span></span></li>
-<li><span class="n">5</span><span class="pt"><b>Раковины</b><span>для мытья рук и уборки</span></span></li>
-<li><span class="n">6</span><span class="pt"><b>Инсталляция</b></span></li>
-<li><span class="n">7</span><span class="pt"><b>Выход на улицу</b></span></li>
-<li><span class="n">8</span><span class="pt"><b>Вход в кабинет</b></span></li>
-<li><span class="n">9</span><span class="pt"><b>Окна</b><span>естественное освещение</span></span></li>
-</ol></div>
-<h2>Как проходит урок</h2><div class="how"><div class="step"><b>1. Инструктаж</b><div class="muted">Учитель объясняет задание, показывает приёмы работы и напоминает правила безопасности.</div></div><div class="step"><b>2. Практика</b><div class="muted">Разметка, обработка заготовки и сборка изделия. Каждый работает на своём верстаке.</div></div><div class="step"><b>3. Уборка</b><div class="muted">Инструменты возвращают на место, стружку убирают, рабочее место оставляют в порядке.</div></div></div>
-<h2>Правила поведения</h2><ul class="facts"><li>Входить в кабинет только с разрешения учителя.</li><li>Работать в спецодежде и только исправным инструментом.</li><li>Брать инструменты по назначению и с разрешения учителя.</li><li>Не оставлять инструменты на краю верстака.</li><li>После работы убрать рабочее место и вымыть руки.</li></ul>
-<p class="muted" style="margin-top:22px">План и материалы страницы будут дополняться фотографиями кабинета и экспозиции.</p>
-</section>`}
 function device(slug){const d=window.DIAGRAMS&&window.DIAGRAMS[slug];if(!d)return '';return `<section class="device"><h2>Устройство инструмента</h2><p class="device-lead">На схеме отмечены основные части. Нажмите на номер или на название детали — она подсветится.</p><div class="part-grid"><figure class="diagram">${d.svg}<figcaption>Схема устройства. Пропорции условны.</figcaption></figure><ol class="parts-legend">${d.parts.map((p,i)=>`<li><button type="button" class="part-row" data-part="${i+1}" aria-pressed="false"><span class="n">${i+1}</span><span class="pt"><b>${p[0]}</b><span>${p[1]}</span></span></button></li>`).join('')}</ol></div></section>`}
 function initDevice(){
   const sec=app.querySelector('.device');if(!sec)return;
@@ -296,6 +202,6 @@ function model3d(){app.innerHTML=`
 <p class="muted" style="margin-top:18px">Это тестовая модель: скан очищен от фона и коврика, размер файла уменьшен для быстрой загрузки. В дальнейшем на этом месте появятся 3D-сканы настоящих инструментов кабинета трудового обучения.</p></section>`;
 const box=document.getElementById('viewer');
 loadModelViewer().then(()=>{box.innerHTML=`<model-viewer src="models/gamepad.glb" alt="Тестовая 3D-модель игрового контроллера" camera-controls touch-action="pan-y" shadow-intensity="1.1" exposure="1" environment-image="neutral" camera-orbit="0deg 55deg 115%" min-camera-orbit="auto 35deg auto" max-camera-orbit="auto 88deg auto" auto-rotate auto-rotate-delay="2500" rotation-per-second="14deg" interaction-prompt="auto"></model-viewer>`}).catch(()=>{box.innerHTML=`<div class="viewer-fallback">Не удалось загрузить 3D-просмотр. Проверьте подключение к интернету и обновите страницу.</div>`})}
-function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/cabinet')cabinet();else if(path==='/3d')model3d();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения ГУО «Средняя школа № 207 г. Минска».</p><p>Экспозиция создана учащимися и педагогами школы.</p><p>Материалы экспозиции будут дополняться.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p><p><a class="button" href="#/cabinet">Кабинет и экспозиция</a></p><p><a class="button" href="#/3d">Открыть тестовый 3D-просмотр</a></p></section>`}else home()}
+function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/3d')model3d();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения ГУО «Средняя школа № 207 г. Минска».</p><p>Экспозиция создана учащимися и педагогами школы.</p><p>Материалы экспозиции будут дополняться.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p><p><a class="button" href="#/3d">Открыть тестовый 3D-просмотр</a></p></section>`}else home()}
 window.addEventListener('hashchange',render);render();
 </script></body></html>
