@@ -48,6 +48,32 @@ h1{font-size:clamp(34px,5.5vw,62px);line-height:1.02;max-width:760px;margin:14px
 .how{margin-top:36px;padding:24px;background:#e7e2d6;border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .step b{display:block;font-size:17px;margin:6px 0;font-family:"Oswald";text-transform:uppercase;letter-spacing:.04em}
 .step svg{width:40px;height:40px;color:var(--green2);margin-bottom:2px}
+.timeline{position:relative;margin:30px 0 8px;max-width:860px}
+.timeline:before{content:"";position:absolute;left:23px;top:16px;bottom:16px;width:3px;border-radius:3px;background:linear-gradient(180deg,#c9a45f,#56665e)}
+.tl-item{position:relative;padding-left:66px;margin:0 0 14px}
+.tl-dot{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:#f9f6ee;border:3px solid #c9a45f;display:grid;place-items:center;font-family:"Oswald",Arial,sans-serif;font-weight:600;font-size:16px;color:var(--green2);transition:background .15s ease,color .15s ease,border-color .15s ease;z-index:1}
+.tl-item.is-open .tl-dot{background:var(--gold);border-color:#7d5f3c;color:var(--green)}
+.tl-head{position:relative;width:100%;text-align:left;font:inherit;color:inherit;background:#f0ece1;border:1px solid #e4dfd3;border-radius:12px;padding:13px 46px 13px 16px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.tl-head:hover{border-color:#c9a45f}
+.tl-head:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tl-item.is-open .tl-head{border-color:#c9a45f;background:#fff;border-radius:12px 12px 0 0}
+.tl-period{display:block;font-family:"Oswald",Arial,sans-serif;font-size:18px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--green)}
+.tl-years{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.tl-chev{position:absolute;right:17px;top:50%;width:9px;height:9px;border-right:2px solid var(--green2);border-bottom:2px solid var(--green2);transform:translateY(-70%) rotate(45deg);transition:transform .15s ease}
+.tl-item.is-open .tl-chev{transform:translateY(-30%) rotate(-135deg)}
+.tl-body{display:none;border:1px solid #c9a45f;border-top:0;border-radius:0 0 12px 12px;background:#fff;padding:4px 18px 18px}
+.tl-item.is-open .tl-body{display:block}
+.tl-body p{margin:8px 0 12px;font-size:15px}
+.tl-tools{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px;padding:0}
+.tl-tools li{background:#efe3c6;border:1px solid #e2d2aa;border-radius:999px;padding:3px 10px;font-size:13px;color:#4a5a50}
+.tl-fact{font-family:"Caveat",cursive;font-size:21px;line-height:1.2;color:#7d5f3c;border-left:3px solid #c9a45f;padding:2px 0 2px 12px}
+.tl-note{max-width:760px;margin-top:20px;font-size:14px;color:var(--muted)}
+.tl-teaser{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:26px;padding:24px 26px;background:var(--green);color:#fff;border-radius:14px}
+.tl-teaser h2{margin:3px 0 6px;font-size:26px;text-transform:uppercase;font-weight:600;line-height:1.1}
+.tl-teaser p{margin:0;color:#c9d6cb;max-width:560px;font-size:14px}
+.tl-teaser .button{margin:0;flex:none}
+@media(max-width:700px){.tl-teaser{flex-direction:column;align-items:flex-start}}
+@media(max-width:520px){.timeline:before{left:17px}.tl-item{padding-left:50px}.tl-dot{width:36px;height:36px;font-size:13px;border-width:2px}.tl-period{font-size:16px}.tl-head{padding:11px 38px 11px 13px}.tl-chev{right:14px}}
 .detail{background:var(--paper);border:1px solid #e4dfd3;border-radius:14px;padding:clamp(22px,4vw,42px)}
 .back{color:var(--green2);font-weight:600;text-decoration:none;text-transform:uppercase;font-size:13px;letter-spacing:.06em}
 .detail h1{color:var(--ink);margin:16px 0 8px;text-transform:none;font-size:clamp(30px,4.5vw,48px)}
@@ -119,7 +145,7 @@ footer .footer-note a{color:inherit;text-decoration:underline}
     <img src="assets/logo.png" alt="Герб СШ № 207 г. Минска" class="brand-logo">
     <div class="brand-text"><span>Музей</span> кабинета<br>трудового обучения<small>ГУО СШ № 207 г. Минска</small></div>
   </div>
-  <nav><a href="#/">Главная</a><a href="#/collection">Инструменты</a><a href="#/about">О музее</a></nav>
+  <nav><a href="#/">Главная</a><a href="#/collection">Инструменты</a><a href="#/timeline">История</a><a href="#/about">О музее</a></nav>
 </header>
 <main id="app"></main>
 <footer>
@@ -149,10 +175,24 @@ function home(){app.innerHTML=`
 <section class="hero"><div class="eyebrow">Школьный виртуальный музей</div><h1>Музей кабинета трудового обучения</h1><p>История инструментов, мастерства и труда. Изучайте экспонаты нашего музея, узнавайте, для чего они нужны и как менялись со временем.</p><a class="button" href="#/collection">Перейти к экспозиции →</a></section>
 <div class="section-head"><div><div class="eyebrow">Наша коллекция</div><h2>Экспонаты музея</h2></div><div class="muted">Выберите инструмент, чтобы открыть его страницу</div></div>
 ${toolCards()}
-<section class="how"><div class="step">${ICONS.qr}<b>1. Найдите QR-код</b><div class="muted">Код размещён рядом с настоящим инструментом.</div></div><div class="step">${ICONS.phone}<b>2. Наведите камеру</b><div class="muted">Телефон откроет отдельную страницу этого сайта.</div></div><div class="step">${ICONS.tools}<b>3. Познакомьтесь с экспонатом</b><div class="muted">Читайте описание, историю и интересные факты.</div></div></section>`}
+<section class="how"><div class="step">${ICONS.qr}<b>1. Найдите QR-код</b><div class="muted">Код размещён рядом с настоящим инструментом.</div></div><div class="step">${ICONS.phone}<b>2. Наведите камеру</b><div class="muted">Телефон откроет отдельную страницу этого сайта.</div></div><div class="step">${ICONS.tools}<b>3. Познакомьтесь с экспонатом</b><div class="muted">Читайте описание, историю и интересные факты.</div></div></section>
+<section class="tl-teaser"><div><div class="eyebrow">История</div><h2>От каменного рубила до шуруповёрта</h2><p>Как менялись инструменты на протяжении тысячелетий — в короткой интерактивной хронологии.</p></div><a class="button" href="#/timeline">Смотреть таймлайн →</a></section>`}
 function collection(){app.innerHTML=`
 <section class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">Экспозиция</div><h1>Инструменты</h1><p class="lead">QR-коды для каждого экспоната. Наведите камеру телефона или нажмите на название, чтобы открыть страницу инструмента.</p>
 <div class="qr-grid">${tools.map(t=>`<a class="qr-card" href="#/tools/${t.slug}"><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><span class="qr-name">${t.name}</span><span class="qr-cat">${t.category}</span></a>`).join('')}</div></section>`}
+function timeline(){const eras=[
+ {n:1,period:'Каменный век',years:'ок. 2,6 млн — 5 тыс. лет назад',text:'Первыми инструментами стали камень, дерево и кость. Люди раскалывали гальку, чтобы получить острый край, и постепенно научились шлифовать и сверлить камень. Такие орудия помогали рубить, резать, скоблить и копать.',tools:['рубило','скребок','каменный топор','костяное шило'],fact:'Рубило было универсальным инструментом: им рубили, резали и даже копали землю.'},
+ {n:2,period:'Бронзовый век',years:'ок. 5–3 тыс. лет назад',text:'Человек научился плавить медь, а затем и бронзу — сплав меди с оловом. Появились литые топоры, долота, пилы и гвозди. Металл позволил делать лезвия тоньше и прочнее, а инструменты — разнообразнее.',tools:['бронзовый топор','пила','долото','шило'],fact:'Первые пилы были бронзовыми и больше напоминали зубчатый нож.'},
+ {n:3,period:'Железный век',years:'ок. 3 тыс. лет назад — V век н. э.',text:'Железо оказалось прочнее бронзы, и кузнецы освоили ковку. Железные топоры, молотки, стамески и пилы стали привычными в мастерских. Инструменты делали более долговечными и удобными.',tools:['железный топор','молоток','стамеска','клещи'],fact:'Формы железных молотков и стамесок почти не изменились за две тысячи лет.'},
+ {n:4,period:'Средние века',years:'V–XV века',text:'В средневековых городах появились ремесленные мастерские и цеха. Столяры и плотники пользовались рубанком с деревянной колодкой, лучковой пилой, долотами и буравами. Каждая профессия обзавелась своим набором инструментов.',tools:['рубанок','лучковая пила','долото','бурав'],fact:'Рубанок с деревянной колодкой дожил до XX века почти без изменений.'},
+ {n:5,period:'Новое время',years:'XVI–XIX века',text:'Мануфактуры и промышленная революция изменили производство. Инструменты начали делать на фабриках из качественной стали, с одинаковыми размерами и стандартной резьбой. Появились удобные отвёртки, ножовки и гаечные ключи.',tools:['стальной рубанок','ножовка','отвёртка','гаечный ключ'],fact:'В XIX веке взаимозаменяемые детали и стандартный крепёж сделали инструменты точнее.'},
+ {n:6,period:'XX–XXI века',years:'XX век — наши дни',text:'Появились электрические дрели, рубанки и шлифмашины, а затем аккумуляторный инструмент и станки с программным управлением. Материалы и электроника изменили мастерскую, но ручные инструменты по-прежнему остаются основой обучения.',tools:['электродрель','шуруповёрт','шлифмашина','станок с ЧПУ'],fact:'Ручной рубанок никуда не исчез: именно с него начинают учиться работе с деревом.'}
+];app.innerHTML=`
+<section class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">История</div><h1>Как менялись инструменты</h1><p class="lead">От первых каменных орудий до аккумуляторных шуруповёртов — короткая история инструментов, которыми обрабатывают дерево и металл. Нажмите на эпоху, чтобы раскрыть подробности.</p>
+<div class="timeline">${eras.map((e,i)=>`<article class="tl-item${i===0?' is-open':''}"><span class="tl-dot" aria-hidden="true">${e.n}</span><button type="button" class="tl-head" id="tl-head-${e.n}" aria-expanded="${i===0?'true':'false'}" aria-controls="tl-body-${e.n}"><span class="tl-period">${e.period}</span><span class="tl-years">${e.years}</span><span class="tl-chev" aria-hidden="true"></span></button><div class="tl-body" id="tl-body-${e.n}" role="region" aria-labelledby="tl-head-${e.n}"><p>${e.text}</p><ul class="tl-tools">${e.tools.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tl-fact">${e.fact}</div></div></article>`).join('')}</div>
+<p class="tl-note">Даты условные: разные народы осваивали новые материалы в разное время.</p>
+</section>`;initTimeline()}
+function initTimeline(){const items=[...document.querySelectorAll('.tl-item')];items.forEach(item=>{const btn=item.querySelector('.tl-head');btn.addEventListener('click',()=>{const wasOpen=item.classList.contains('is-open');items.forEach(x=>{x.classList.remove('is-open');x.querySelector('.tl-head').setAttribute('aria-expanded','false')});if(!wasOpen){item.classList.add('is-open');btn.setAttribute('aria-expanded','true')}})})}
 function device(slug){const d=window.DIAGRAMS&&window.DIAGRAMS[slug];if(!d)return '';return `<section class="device"><h2>Устройство инструмента</h2><p class="device-lead">На схеме отмечены основные части. Нажмите на номер или на название детали — она подсветится.</p><div class="part-grid"><figure class="diagram">${d.svg}<figcaption>Схема устройства. Пропорции условны.</figcaption></figure><ol class="parts-legend">${d.parts.map((p,i)=>`<li><button type="button" class="part-row" data-part="${i+1}" aria-pressed="false"><span class="n">${i+1}</span><span class="pt"><b>${p[0]}</b><span>${p[1]}</span></span></button></li>`).join('')}</ol></div></section>`}
 function initDevice(){
   const sec=app.querySelector('.device');if(!sec)return;
@@ -202,6 +242,6 @@ function model3d(){app.innerHTML=`
 <p class="muted" style="margin-top:18px">Это тестовая модель: скан очищен от фона и коврика, размер файла уменьшен для быстрой загрузки. В дальнейшем на этом месте появятся 3D-сканы настоящих инструментов кабинета трудового обучения.</p></section>`;
 const box=document.getElementById('viewer');
 loadModelViewer().then(()=>{box.innerHTML=`<model-viewer src="models/gamepad.glb" alt="Тестовая 3D-модель игрового контроллера" camera-controls touch-action="pan-y" shadow-intensity="1.1" exposure="1" environment-image="neutral" camera-orbit="0deg 55deg 115%" min-camera-orbit="auto 35deg auto" max-camera-orbit="auto 88deg auto" auto-rotate auto-rotate-delay="2500" rotation-per-second="14deg" interaction-prompt="auto"></model-viewer>`}).catch(()=>{box.innerHTML=`<div class="viewer-fallback">Не удалось загрузить 3D-просмотр. Проверьте подключение к интернету и обновите страницу.</div>`})}
-function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/3d')model3d();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения ГУО «Средняя школа № 207 г. Минска».</p><p>Экспозиция создана учащимися и педагогами школы.</p><p>Материалы экспозиции будут дополняться.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p><p><a class="button" href="#/3d">Открыть тестовый 3D-просмотр</a></p></section>`}else home()}
+function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/timeline')timeline();else if(path==='/3d')model3d();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с инструментами кабинета трудового обучения ГУО «Средняя школа № 207 г. Минска».</p><p>Экспозиция создана учащимися и педагогами школы.</p><p>Материалы экспозиции будут дополняться.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p><p><a class="button" href="#/3d">Открыть тестовый 3D-просмотр</a></p></section>`}else home()}
 window.addEventListener('hashchange',render);render();
 </script></body></html>
