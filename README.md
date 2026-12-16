@@ -30,11 +30,13 @@ QR-коды из папки `qr/` ведут на страницы экспон�
 AR-режим зависит от устройства (проверяется в `isMobileOrTablet()` в
 `index.html`): на компьютере он недоступен и показывается пояснение, на
 телефоне или планшете поверх 3D-просмотра показывается своя кнопка «Открыть в
-AR». На iPhone и iPad она открывает AR Quick Look по файлу `models/<слаг>.usdz`
-(`rel="ar"`), на Android — Google Scene Viewer по `models/<слаг>.glb`
-(intent-ссылка `arvr.google.com/scene-viewer`, при отсутствии AR откроется
-страница сайта). Тестовая страница `#/3d` и модель `models/gamepad.glb`
-оставлены для проверки просмотра.
+AR». На Android сначала пробуется WebXR-AR прямо в браузере (если поддерживается
+Chrome и ARCore), а если нет — Google Scene Viewer по `models/<слаг>.glb`
+(intent-ссылка `arvr.google.com/scene-viewer`). Если Scene Viewer не
+запустился и вернул на сайт, показывается сообщение, что устройству не хватает
+Google Chrome / Google Play Сервисов для AR. На iPhone и iPad кнопка открывает
+AR Quick Look по файлу `models/<слаг>.usdz` (`rel="ar"`). Тестовая страница
+`#/3d` и модель `models/gamepad.glb` оставлены для проверки просмотра.
 
 ## Устройство инструментов
 

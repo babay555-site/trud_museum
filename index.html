@@ -115,7 +115,7 @@ footer .made{font-family:"Caveat",cursive;font-size:22px;color:var(--green2)}
 footer .made b{color:var(--gold)}
 footer .footer-note a{color:inherit;text-decoration:underline}
 .viewer{position:relative;margin-top:18px;background:#e7e2d6;border-radius:14px;overflow:hidden;height:clamp(360px,62vh,560px)}
-.viewer model-viewer{width:100%;height:100%;--poster-color:#e7e2d6;background:transparent;outline:none}
+.viewer model-viewer{width:100%;height:100%;--poster-color:#e7e2d6;--ar-button-display:none;background:transparent;outline:none}
 .viewer .viewer-fallback{display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:var(--muted)}
 .viewer-hint{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--muted)}
 .viewer-hint span::before{content:"— "}
@@ -306,6 +306,18 @@ function isIOSDevice(){
   const ua=navigator.userAgent||'';
   return /iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 }
+function markARAttempt(){try{sessionStorage.setItem('trud-ar-attempt',String(Date.now()))}catch(e){}}
+function takeARFailure(){
+  try{
+    const raw=sessionStorage.getItem('trud-ar-attempt');
+    if(!raw)return false;
+    sessionStorage.removeItem('trud-ar-attempt');
+    return Date.now()-parseInt(raw,10)<20000;
+  }catch(e){return false}
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)try{sessionStorage.removeItem('trud-ar-attempt')}catch(e){}
+});
 function openIOSQuickLook(slug){
   const a=document.createElement('a');
   a.setAttribute('rel','ar');
@@ -334,22 +346,37 @@ function openSceneViewer(slug){
 }
 function modelBlock(t){
   const mobile=isMobileOrTablet();
-  return `<section class="model3d"><h2>3D-модель экспоната</h2><p class="device-lead">Рассмотрите ${t.name.toLowerCase()} со всех сторон: модель можно вращать и приближать прямо на странице.</p><div class="viewer" id="tool-viewer"><div class="viewer-fallback">Загрузка 3D-модели…</div></div><div class="viewer-hint"><span>Вращение — мышью или пальцем</span><span>Приближение — колесом или щипком</span></div><p class="ar-note${mobile?'':' is-unavailable'}" id="ar-note">${mobile?'На телефоне или планшете доступен AR-режим: нажмите «Открыть в AR», чтобы поставить инструмент на поверхность. Если AR не запускается, откройте сайт в Chrome.':'На компьютере AR недоступен — откройте эту страницу на телефоне или планшете.'}</p></section>`;
+  const failed=mobile?takeARFailure():false;
+  const note=failed
+    ?'AR не запустился на этом устройстве. Нужны Google Chrome и Google Play Сервисы для AR (ARCore). 3D-модель можно вращать прямо на странице.'
+    :(mobile?'На телефоне или планшете доступен AR-режим: нажмите «Открыть в AR», чтобы поставить инструмент на поверхность. Если AR не запускается, откройте сайт в Chrome.':'На компьютере AR недоступен — откройте эту страницу на телефоне или планшете.');
+  return `<section class="model3d"><h2>3D-модель экспоната</h2><p class="device-lead">Рассмотрите ${t.name.toLowerCase()} со всех сторон: модель можно вращать и приближать прямо на странице.</p><div class="viewer" id="tool-viewer"><div class="viewer-fallback">Загрузка 3D-модели…</div></div><div class="viewer-hint"><span>Вращение — мышью или пальцем</span><span>Приближение — колесом или щипком</span></div><p class="ar-note${failed||!mobile?' is-unavailable':''}" id="ar-note">${note}</p></section>`;
 }
 function initToolModel(t){
   const box=document.getElementById('tool-viewer');if(!box)return;
   const mobile=isMobileOrTablet();
   const ios=mobile&&isIOSDevice();
+  const android=mobile&&!ios;
   loadModelViewer().then(()=>{
     if(!box.isConnected)return;
-    box.innerHTML=`<model-viewer src="models/${t.slug}.glb" alt="3D-модель: ${t.name}" camera-controls touch-action="pan-y" shadow-intensity="1.1" exposure="1" environment-image="neutral" camera-orbit="30deg 65deg 105%" min-camera-orbit="auto 15deg auto" max-camera-orbit="auto 88deg auto" auto-rotate auto-rotate-delay="2500" rotation-per-second="14deg" interaction-prompt="auto"></model-viewer>`;
+    const arAttrs=android?' ar ar-modes="webxr" ar-placement="floor"':'';
+    box.innerHTML=`<model-viewer src="models/${t.slug}.glb" alt="3D-модель: ${t.name}" camera-controls touch-action="pan-y" shadow-intensity="1.1" exposure="1" environment-image="neutral" camera-orbit="30deg 65deg 105%" min-camera-orbit="auto 15deg auto" max-camera-orbit="auto 88deg auto" auto-rotate auto-rotate-delay="2500" rotation-per-second="14deg" interaction-prompt="auto"${arAttrs}></model-viewer>`;
     if(mobile){
       const btn=document.createElement('button');
       btn.type='button';btn.className='ar-button';btn.id='ar-launch';
       btn.innerHTML=`${ICONS.ar}Открыть в AR`;
       btn.addEventListener('click',()=>{
-        if(ios)openIOSQuickLook(t.slug);
-        else openSceneViewer(t.slug);
+        if(ios){openIOSQuickLook(t.slug);return;}
+        const mv=box.querySelector('model-viewer');
+        const fallback=()=>{markARAttempt();openSceneViewer(t.slug);};
+        if(mv&&mv.canActivateAR&&typeof mv.activateAR==='function'){
+          let done=false;
+          const runFallback=()=>{if(done)return;done=true;fallback();};
+          const onStatus=e=>{if(e.detail&&e.detail.status==='failed')mv.removeEventListener('ar-status',onStatus),runFallback();};
+          mv.addEventListener('ar-status',onStatus);
+          Promise.resolve(mv.activateAR()).catch(()=>{mv.removeEventListener('ar-status',onStatus);runFallback();});
+          setTimeout(()=>mv.removeEventListener('ar-status',onStatus),8000);
+        }else fallback();
       });
       box.appendChild(btn);
     }
