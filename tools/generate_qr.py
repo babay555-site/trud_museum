@@ -18,7 +18,7 @@ from pathlib import Path
 import qrcode
 import qrcode.image.svg
 
-TOOLS = ("sherkhebel", "molotok", "pila", "stameska")
+TOOLS = ("sherkhebel", "polufuganok", "rubanok-dvoynoy")
 DEFAULT_BASE_URL = "https://babay555-site.github.io/trud_museum/"
 
 
