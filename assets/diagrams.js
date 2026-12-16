@@ -8,7 +8,7 @@ window.DIAGRAMS = {
 <title>Устройство шерхебеля</title>
 <g class="dg-lead">
   <path d="M216,72 L242,100"/>
-  <path d="M328,134 L300,132"/>
+  <path d="M328,134 L280,130"/>
   <path d="M56,114 L94,118"/>
   <path d="M170,216 L182,206"/>
   <path d="M316,216 L324,204"/>
@@ -19,7 +19,7 @@ window.DIAGRAMS = {
   <path d="M172,198 L196,198 L196,206 L172,206 Z" fill="#4a5a51"/>
   <path class="dg-wood" d="M88,150 C80,112 94,86 114,88 C134,90 140,110 130,124 L120,150 Z"/>
   <path class="dg-ink" d="M104,142 C102,124 108,106 118,100"/>
-  <path class="dg-wood2" d="M250,150 L286,112 L312,126 L294,150 Z"/>
+  <path class="dg-wood2" d="M256,110 L292,106 L264,150 L240,150 Z"/>
   <path class="dg-metal" d="M196,206 L250,100 L262,106 L211,206 Z"/>
   <path class="dg-ink" d="M196,206 L250,100"/>
 </g>
@@ -47,7 +47,7 @@ window.DIAGRAMS = {
 <title>Устройство полуфуганка</title>
 <g class="dg-lead">
   <path d="M226,74 L240,104"/>
-  <path d="M316,108 L292,116"/>
+  <path d="M313,102 L278,112"/>
   <path d="M366,58 L358,84"/>
   <path d="M170,224 L182,210"/>
   <path d="M88,224 L108,208"/>
@@ -57,7 +57,7 @@ window.DIAGRAMS = {
   <path class="dg-accent" d="M46,198 L400,198 L400,206 L46,206 Z"/>
   <path d="M178,198 L198,198 L198,206 L178,206 Z" fill="#4a5a51"/>
   <path class="dg-wood" fill-rule="evenodd" d="M304,150 C316,118 334,92 356,90 C376,88 390,104 386,122 C383,136 376,144 368,150 Z M338,136 C344,118 350,106 358,106 C366,106 368,116 364,128 C361,138 356,142 350,142 C344,142 340,140 338,136 Z"/>
-  <path class="dg-wood2" d="M252,150 L284,112 L304,126 L288,150 Z"/>
+  <path class="dg-wood2" d="M246,106 L286,102 L252,150 L230,150 Z"/>
   <path class="dg-metal" d="M182,206 L248,92 L260,98 L197,206 Z"/>
   <path class="dg-ink" d="M182,206 L248,92"/>
 </g>
@@ -86,7 +86,7 @@ window.DIAGRAMS = {
 <g class="dg-lead">
   <path d="M104,64 L126,88"/>
   <path d="M168,50 L150,86"/>
-  <path d="M270,112 L246,120"/>
+  <path d="M230,98 L198,110"/>
   <path d="M378,88 L340,88"/>
   <path d="M148,224 L178,210"/>
 </g>
@@ -95,7 +95,7 @@ window.DIAGRAMS = {
   <path class="dg-accent" d="M118,198 L350,198 L350,206 L118,206 Z"/>
   <path d="M180,198 L200,198 L200,206 L180,206 Z" fill="#4a5a51"/>
   <path class="dg-wood" d="M306,150 C302,128 304,98 312,84 C318,74 336,76 338,88 C340,110 334,134 336,150 Z"/>
-  <path class="dg-wood2" d="M198,150 L224,112 L248,130 L232,150 Z"/>
+  <path class="dg-wood2" d="M159,106 L200,102 L202,150 L180,150 Z"/>
   <path class="dg-metal" d="M180,206 L128,92 L140,86 L195,206 Z"/>
   <path class="dg-metal2" d="M187,194 L140,94 L152,90 L199,192 Z"/>
   <path class="dg-ink" d="M140,94 L128,92"/>
@@ -104,7 +104,7 @@ window.DIAGRAMS = {
   <circle cx="290" cy="178" r="10"/><text x="290" y="178">1</text>
   <circle cx="96" cy="58" r="10"/><text x="96" y="58">2</text>
   <circle cx="172" cy="42" r="10"/><text x="172" y="42">3</text>
-  <circle cx="276" cy="104" r="10"/><text x="276" y="104">4</text>
+  <circle cx="238" cy="92" r="10"/><text x="238" y="92">4</text>
   <circle cx="388" cy="86" r="10"/><text x="388" y="86">5</text>
   <circle cx="138" cy="224" r="10"/><text x="138" y="224">6</text>
 </g>
