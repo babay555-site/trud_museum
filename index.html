@@ -113,6 +113,16 @@ footer .footer-note a{color:inherit;text-decoration:underline}
 .viewer .viewer-fallback{display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:var(--muted)}
 .viewer-hint{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--muted)}
 .viewer-hint span::before{content:"— "}
+.viewer model-viewer{display:block}
+.model3d{margin-top:32px;padding-top:26px;border-top:1px solid #e4dfd3}
+.model3d h2{margin:0 0 6px}
+.model3d .device-lead{max-width:720px;margin:0 0 16px;color:var(--muted)}
+.ar-button{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--green);border:1px solid #b89a5c;border-radius:999px;padding:10px 16px;font-family:"Oswald",Arial,sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:2}
+.ar-button svg{width:18px;height:18px}
+.ar-button:hover{filter:brightness(1.05)}
+.ar-button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ar-note{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.ar-note.is-unavailable{color:#7a6a50}
 .device{margin-top:32px;padding-top:26px;border-top:1px solid #e4dfd3}
 .device h2{margin:0 0 6px}
 .device .device-lead{max-width:720px;margin:0 0 16px;color:var(--muted)}
@@ -164,7 +174,7 @@ footer .footer-note a{color:inherit;text-decoration:underline}
   <!-- Герб в подвале -->
   <img src="assets/logo.png" alt="Герб СШ № 207 г. Минска" class="footer-logo">
   <div>Виртуальный музей рубанков в школьной мастерской · ГУО СШ № 207 г. Минска</div>
-  <div class="footer-note">Сайт носит демонстрационный характер · <a href="#/3d">3D-просмотр (тест)</a></div>
+  <div class="footer-note">Сайт носит демонстрационный характер · <a href="#/collection">3D-модели экспонатов</a></div>
   <span class="made">Made by <b>babay</b></span>
 </footer>
 <script src="assets/diagrams.js"></script>
@@ -174,6 +184,7 @@ const ICONS={
   qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>',
   phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
   tools:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h4L20 8a1.5 1.5 0 0 0-4-4L3 17zM14.5 5.5l4 4"/><path d="M12 8L7 3L3 7l5 5M7 8L5.5 9.5M16 12l5 5l-4 4l-5-5m4 1l-1.5 1.5"/></svg>',
+  ar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg>',
 };
 const PLANING_SAFETY=[
  'Перед началом работы проверьте надёжность закрепления заготовки на верстаке, надёжность крепления ножа в рубанке.',
@@ -277,8 +288,30 @@ function initDevice(){
     e.preventDefault();select(el.getAttribute('data-part'));
   });
 }
+function isMobileOrTablet(){
+  const ua=navigator.userAgent||'';
+  const mobileUa=/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Windows Phone|Tablet|PlayBook|Silk|Kindle/i.test(ua);
+  const ipadDesktopMode=/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1;
+  const uaDataMobile=!!(navigator.userAgentData&&navigator.userAgentData.mobile);
+  const coarse=window.matchMedia&&window.matchMedia('(pointer: coarse)').matches;
+  return mobileUa||ipadDesktopMode||uaDataMobile||(navigator.maxTouchPoints>1&&coarse);
+}
+function modelBlock(t){
+  const mobile=isMobileOrTablet();
+  return `<section class="model3d"><h2>3D-модель экспоната</h2><p class="device-lead">Рассмотрите ${t.name.toLowerCase()} со всех сторон: модель можно вращать и приближать прямо на странице.</p><div class="viewer" id="tool-viewer"><div class="viewer-fallback">Загрузка 3D-модели…</div></div><div class="viewer-hint"><span>Вращение — мышью или пальцем</span><span>Приближение — колесом или щипком</span></div><p class="ar-note${mobile?'':' is-unavailable'}" id="ar-note">${mobile?'На телефоне или планшете доступен AR-режим: нажмите «Открыть в AR», чтобы поставить инструмент на поверхность.':'На компьютере AR недоступен — откройте эту страницу на телефоне или планшете.'}</p></section>`;
+}
+function initToolModel(t){
+  const box=document.getElementById('tool-viewer');if(!box)return;
+  const mobile=isMobileOrTablet();
+  loadModelViewer().then(()=>{
+    if(!box.isConnected)return;
+    const arAttrs=mobile?' ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor"':'';
+    const arButton=mobile?`<button slot="ar-button" class="ar-button" type="button">${ICONS.ar}Открыть в AR</button>`:'';
+    box.innerHTML=`<model-viewer src="models/${t.slug}.glb" alt="3D-модель: ${t.name}" camera-controls touch-action="pan-y" shadow-intensity="1.1" exposure="1" environment-image="neutral" camera-orbit="30deg 65deg 105%" min-camera-orbit="auto 15deg auto" max-camera-orbit="auto 88deg auto" auto-rotate auto-rotate-delay="2500" rotation-per-second="14deg" interaction-prompt="auto"${arAttrs}>${arButton}</model-viewer>`;
+  }).catch(()=>{if(box.isConnected)box.innerHTML=`<div class="viewer-fallback">Не удалось загрузить 3D-модель. Проверьте подключение к интернету и обновите страницу.</div>`});
+}
 function detail(slug){const t=tools.find(x=>x.slug===slug);if(!t){home();return}app.innerHTML=`
-<article class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">${groupName(t.group)}</div><h1>${t.name}</h1><p class="lead">${t.short}</p><img class="detail-photo" src="${t.photo}" alt="Фотография: ${t.name}"><div class="detail-grid"><div><h2>Описание инструмента</h2><p>${t.description}</p><h2>История</h2><p>${t.history}</p><h2>Интересные факты</h2><ul class="facts">${t.facts.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Правила безопасности</h2>${Array.isArray(t.safety)?`<ol class="facts safety">${t.safety.map(x=>`<li>${x}</li>`).join('')}</ol>`:`<p>${t.safety}</p>`}</div><aside class="qrbox"><b>QR-код этого экспоната</b><p class="muted">После размещения сайта в интернете этот код можно распечатать и повесить рядом с инструментом.</p><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><small>Адрес страницы: #/tools/${t.slug}</small></aside></div>${device(t.slug)}</article>`;initDevice()}
+<article class="detail"><a class="back" href="#/">← На главную</a><div class="eyebrow" style="margin-top:24px">${groupName(t.group)}</div><h1>${t.name}</h1><p class="lead">${t.short}</p><img class="detail-photo" src="${t.photo}" alt="Фотография: ${t.name}"><div class="detail-grid"><div><h2>Описание инструмента</h2><p>${t.description}</p><h2>История</h2><p>${t.history}</p><h2>Интересные факты</h2><ul class="facts">${t.facts.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Правила безопасности</h2>${Array.isArray(t.safety)?`<ol class="facts safety">${t.safety.map(x=>`<li>${x}</li>`).join('')}</ol>`:`<p>${t.safety}</p>`}</div><aside class="qrbox"><b>QR-код этого экспоната</b><p class="muted">После размещения сайта в интернете этот код можно распечатать и повесить рядом с инструментом.</p><img src="qr/${t.slug}.svg" alt="QR-код ${t.name}"><small>Адрес страницы: #/tools/${t.slug}</small></aside></div>${modelBlock(t)}${device(t.slug)}</article>`;initDevice();initToolModel(t)}
 let modelViewerReady=null;
 function loadModelViewer(){if(!modelViewerReady){modelViewerReady=new Promise((resolve,reject)=>{const s=document.createElement('script');s.type='module';s.src='assets/vendor/model-viewer.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}return modelViewerReady}
 function model3d(){app.innerHTML=`
@@ -288,6 +321,6 @@ function model3d(){app.innerHTML=`
 <p class="muted" style="margin-top:18px">Это тестовая модель: скан очищен от фона и коврика, размер файла уменьшен для быстрой загрузки. В дальнейшем на этом месте появятся 3D-сканы настоящих рубанков из школьной мастерской.</p></section>`;
 const box=document.getElementById('viewer');
 loadModelViewer().then(()=>{box.innerHTML=`<model-viewer src="models/gamepad.glb" alt="Тестовая 3D-модель игрового контроллера" camera-controls touch-action="pan-y" shadow-intensity="1.1" exposure="1" environment-image="neutral" camera-orbit="0deg 55deg 115%" min-camera-orbit="auto 35deg auto" max-camera-orbit="auto 88deg auto" auto-rotate auto-rotate-delay="2500" rotation-per-second="14deg" interaction-prompt="auto"></model-viewer>`}).catch(()=>{box.innerHTML=`<div class="viewer-fallback">Не удалось загрузить 3D-просмотр. Проверьте подключение к интернету и обновите страницу.</div>`})}
-function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/timeline')timeline();else if(path==='/3d')model3d();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с рубанками и столярными инструментами школьной мастерской ГУО «Средняя школа № 207 г. Минска».</p><p>Экспозиция создана учащимися и педагогами школы.</p><p>Материалы экспозиции будут дополняться.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p><p><a class="button" href="#/3d">Открыть тестовый 3D-просмотр</a></p></section>`}else home()}
+function render(){let path=decodeURIComponent(location.hash.slice(1)||'/');if(path.startsWith('/tools/'))detail(path.split('/')[2]);else if(path==='/collection')collection();else if(path==='/timeline')timeline();else if(path==='/3d')model3d();else if(path==='/about'){app.innerHTML=`<section class="detail"><a class="back" href="#/">← На главную</a><h1>О музее</h1><p class="lead">Этот виртуальный музей знакомит посетителей с рубанками и столярными инструментами школьной мастерской ГУО «Средняя школа № 207 г. Минска».</p><p>Экспозиция создана учащимися и педагогами школы.</p><p>Материалы экспозиции будут дополняться.</p><p>Каждый экспонат имеет собственную страницу. QR-код возле предмета помогает быстро открыть нужную информацию на телефоне.</p><p>Содержание можно дополнить фотографиями настоящих инструментов, сведениями об их возрасте, назначении и истории.</p><p><a class="button" href="#/collection">Перейти к экспонатам</a></p></section>`}else home()}
 window.addEventListener('hashchange',render);render();
 </script></body></html>
