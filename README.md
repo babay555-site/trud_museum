@@ -35,8 +35,11 @@ python tools/generate_qr.py --base-url https://babay555-site.github.io/trud_muse
 AR-режим зависит от устройства (проверяется в `isMobileOrTablet()` в
 `index.html`): на компьютере он недоступен и показывается пояснение, на
 телефоне или планшете появляется кнопка «Открыть в AR»
-(`ar-modes="webxr scene-viewer quick-look"`). Тестовая страница `#/3d` и
-модель `models/gamepad.glb` оставлены для проверки просмотра.
+(`ar-modes="webxr scene-viewer quick-look"`). Для iPhone и iPad рядом с GLB
+лежат файлы `*.usdz`: они подключены через `ios-src` и заранее загружаются
+в blob с MIME-типом `model/vnd.usdz+zip`, чтобы Safari открывал AR Quick Look,
+а не скачивал файл. Тестовая страница `#/3d` и модель `models/gamepad.glb`
+оставлены для проверки просмотра.
 
 Скан очищается скриптом `tools/clean_scan.py`: удаляется коврик/фон, низ можно
 срезать ровной плоскостью, текстура уменьшается, модель центрируется.
