@@ -7,9 +7,9 @@ window.DIAGRAMS = {
     svg: `<svg viewBox="0 0 440 240" role="img" aria-label="Схема устройства шерхебеля">
 <title>Устройство шерхебеля</title>
 <g class="dg-lead">
-  <path d="M256,48 L256,98"/>
-  <path d="M188,88 L208,104"/>
-  <path d="M316,86 L292,108"/>
+  <path d="M246,82 L246,121"/>
+  <path d="M183,95 L202,114"/>
+  <path d="M315,95 L288,122"/>
   <path d="M56,114 L86,118"/>
   <path d="M170,216 L182,206"/>
   <path d="M316,216 L324,204"/>
@@ -21,16 +21,16 @@ window.DIAGRAMS = {
   <path d="M172,198 L196,198 L196,206 L172,206 Z" fill="#4a5a51"/>
   <path class="dg-wood" d="M84,150 C78,124 84,96 102,88 C116,82 130,88 130,101 C130,111 118,116 114,127 C111,137 116,144 122,150 Z"/>
   <path class="dg-ink" d="M98,142 C94,122 98,104 108,98"/>
-  <path class="dg-wood2" d="M204,98 Q206,94 210,95 L246,99 Q250,100 248,104 L225,150 L200,150 Z"/>
-  <path class="dg-wood2" d="M260,104 Q262,100 266,100 L296,102 Q300,103 298,107 L268,150 L240,150 Z"/>
-  <path class="dg-metal" d="M196,206 L250,100 L262,106 L211,206 Z"/>
-  <path class="dg-ink" d="M196,206 L250,100"/>
+  <path class="dg-wood2" d="M198,120 Q200,116 204,117 L233,120 Q238,121 237,126 L225,150 L196,150 Z"/>
+  <path class="dg-wood2" d="M249,126 Q251,122 255,122 L284,124 Q288,125 286,129 L268,150 L239,150 Z"/>
+  <path class="dg-metal" d="M196,206 L240,120 L252,126 L211,206 Z"/>
+  <path class="dg-ink" d="M196,206 L240,120"/>
 </g>
 <g class="dg-num">
   <circle cx="352" cy="176" r="10"/><text x="352" y="176">1</text>
-  <circle cx="256" cy="38" r="10"/><text x="256" y="38">2</text>
-  <circle cx="180" cy="82" r="10"/><text x="180" y="82">3</text>
-  <circle cx="326" cy="82" r="10"/><text x="326" y="82">4</text>
+  <circle cx="246" cy="72" r="10"/><text x="246" y="72">2</text>
+  <circle cx="176" cy="88" r="10"/><text x="176" y="88">3</text>
+  <circle cx="322" cy="88" r="10"/><text x="322" y="88">4</text>
   <circle cx="44" cy="112" r="10"/><text x="44" y="112">5</text>
   <circle cx="164" cy="224" r="10"/><text x="164" y="224">6</text>
   <circle cx="316" cy="224" r="10"/><text x="316" y="224">7</text>
@@ -51,10 +51,10 @@ window.DIAGRAMS = {
     svg: `<svg viewBox="0 0 440 240" role="img" aria-label="Схема устройства полуфуганка">
 <title>Устройство полуфуганка</title>
 <g class="dg-lead">
-  <path d="M244,51 L252,90"/>
-  <path d="M176,84 L206,98"/>
-  <path d="M310,78 L290,102"/>
-  <path d="M366,58 L358,84"/>
+  <path d="M236,80 L236,125"/>
+  <path d="M176,92 L203,113"/>
+  <path d="M315,80 L289,120"/>
+  <path d="M364,54 L358,86"/>
   <path d="M170,216 L182,206"/>
   <path d="M88,216 L108,206"/>
 </g>
@@ -64,15 +64,15 @@ window.DIAGRAMS = {
   <path d="M186,150 L266,150 L262,164 L190,164 Z" fill="#4a5a51"/>
   <path d="M178,198 L198,198 L198,206 L178,206 Z" fill="#4a5a51"/>
   <path class="dg-wood" fill-rule="evenodd" d="M304,150 C316,118 334,92 356,90 C376,88 390,104 386,122 C383,136 376,144 368,150 Z M338,136 C344,118 350,106 358,106 C366,106 368,116 364,128 C361,138 356,142 350,142 C344,142 340,140 338,136 Z"/>
-  <path class="dg-wood2" d="M206,96 Q208,92 212,93 L243,95 Q247,96 245,100 L215,150 L190,150 Z"/>
-  <path class="dg-wood2" d="M252,102 Q254,98 258,98 L292,99 Q297,100 295,104 L262,150 L230,150 Z"/>
-  <path class="dg-metal" d="M182,206 L248,92 L260,98 L197,206 Z"/>
-  <path class="dg-ink" d="M182,206 L248,92"/>
+  <path class="dg-wood2" d="M198,118 Q200,114 204,115 L232,117 Q236,118 234,122 L215,150 L190,150 Z"/>
+  <path class="dg-wood2" d="M245,124 Q247,120 251,120 L287,122 Q292,123 290,127 L262,150 L230,150 Z"/>
+  <path class="dg-metal" d="M182,206 L230,124 L242,130 L197,206 Z"/>
+  <path class="dg-ink" d="M182,206 L230,124"/>
 </g>
 <g class="dg-num">
   <circle cx="350" cy="178" r="10"/><text x="350" y="178">1</text>
-  <circle cx="238" cy="42" r="10"/><text x="238" y="42">2</text>
-  <circle cx="168" cy="78" r="10"/><text x="168" y="78">3</text>
+  <circle cx="236" cy="70" r="10"/><text x="236" y="70">2</text>
+  <circle cx="168" cy="86" r="10"/><text x="168" y="86">3</text>
   <circle cx="320" cy="72" r="10"/><text x="320" y="72">4</text>
   <circle cx="366" cy="44" r="10"/><text x="366" y="44">5</text>
   <circle cx="164" cy="224" r="10"/><text x="164" y="224">6</text>
@@ -94,10 +94,10 @@ window.DIAGRAMS = {
     svg: `<svg viewBox="0 0 440 240" role="img" aria-label="Схема устройства рубанка с двойным лезвием">
 <title>Устройство рубанка с двойным лезвием</title>
 <g class="dg-lead">
-  <path d="M170,48 L194,84"/>
-  <path d="M234,43 L216,86"/>
-  <path d="M140,72 L166,102"/>
-  <path d="M288,64 L260,94"/>
+  <path d="M169,49 L210,121"/>
+  <path d="M237,44 L227,122"/>
+  <path d="M136,90 L173,120"/>
+  <path d="M294,78 L260,118"/>
   <path d="M382,88 L356,94"/>
   <path d="M270,216 L256,208"/>
 </g>
@@ -107,18 +107,18 @@ window.DIAGRAMS = {
   <path d="M190,150 L280,150 L276,164 L194,164 Z" fill="#4a5a51"/>
   <path d="M240,198 L260,198 L260,206 L240,206 Z" fill="#4a5a51"/>
   <path class="dg-wood" d="M322,150 C318,128 320,98 328,84 C334,74 352,76 354,88 C356,110 350,134 352,150 Z"/>
-  <path class="dg-wood2" d="M162,102 Q164,98 168,99 L199,96 Q203,97 202,101 L220,150 L194,150 Z"/>
-  <path class="dg-wood2" d="M222,100 Q224,96 228,97 L258,94 Q262,95 261,99 L276,150 L244,150 Z"/>
-  <path class="dg-metal" d="M244,206 L192,92 L204,86 L259,206 Z"/>
-  <path class="dg-metal2" d="M251,194 L204,94 L216,90 L263,192 Z"/>
-  <path class="dg-ink" d="M204,86 L192,92"/>
+  <path class="dg-wood2" d="M162,126 Q164,122 168,123 L202,119 Q207,120 207,124 L220,150 L194,150 Z"/>
+  <path class="dg-wood2" d="M230,126 Q232,122 236,123 L263,119 Q268,120 267,124 L276,150 L244,150 Z"/>
+  <path class="dg-metal" d="M244,206 L207,124 L219,118 L259,206 Z"/>
+  <path class="dg-metal2" d="M251,194 L219,126 L231,122 L263,192 Z"/>
+  <path class="dg-ink" d="M219,118 L207,124"/>
 </g>
 <g class="dg-num">
   <circle cx="306" cy="180" r="10"/><text x="306" y="180">1</text>
   <circle cx="164" cy="40" r="10"/><text x="164" y="40">2</text>
   <circle cx="238" cy="34" r="10"/><text x="238" y="34">3</text>
-  <circle cx="132" cy="66" r="10"/><text x="132" y="66">4</text>
-  <circle cx="296" cy="58" r="10"/><text x="296" y="58">5</text>
+  <circle cx="128" cy="84" r="10"/><text x="128" y="84">4</text>
+  <circle cx="300" cy="70" r="10"/><text x="300" y="70">5</text>
   <circle cx="392" cy="84" r="10"/><text x="392" y="84">6</text>
   <circle cx="276" cy="224" r="10"/><text x="276" y="224">7</text>
 </g>
